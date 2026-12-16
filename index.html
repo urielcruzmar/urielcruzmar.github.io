@@ -81,7 +81,7 @@
   .project{ font-weight:700; margin-bottom:10px; }
   .stack{ margin-top:10px; font-size:14px; color:var(--soft); }
   .trailer{ display:block; text-decoration:none; font-size:14px; font-weight:700; }
-  .illus{ margin-top:22px; } .illus img{ width:100%; aspect-ratio:16/9; border-radius:var(--r); } .illus figcaption{ margin-top:8px; font-size:14px; color:var(--soft); }
+  .illus{ margin-top:22px; display:grid; grid-template-columns:1fr 1fr; gap:8px 10px; } .illus figcaption{ grid-column:1/-1; } .illus img{ width:100%; aspect-ratio:16/9; border-radius:var(--r); } .illus figcaption{ font-size:14px; color:var(--soft); }
   .trailer figure{ overflow:hidden; border-radius:var(--r); aspect-ratio:16/9; margin-bottom:8px; background:var(--rule); }
   .trailer img{ width:100%; height:100%; object-fit:cover; transition:transform .35s; } .trailer:hover img{ transform:scale(1.03); }
   .job.short{ padding:22px 0; }
@@ -210,7 +210,7 @@
         </div>
         <div>
           <a class="trailer" href="https://www.youtube.com/watch?v=n6JxVxSHjqE" target="_blank" rel="noopener noreferrer"><figure><img src="https://img.youtube.com/vi/n6JxVxSHjqE/maxresdefault.jpg" alt="" loading="lazy"></figure>Watch the Tomb Raider trailer</a>
-          <figure class="illus"><img src="images/web/fps.webp" alt="First-person shooter view with a co-op teammate in a test range" loading="lazy"><figcaption>Unannounced FPS projects, co-op and single player. Concept image.</figcaption></figure>
+          <figure class="illus"><img src="images/web/fps.webp" alt="First-person shooter view with a co-op teammate in a test range" loading="lazy"><img src="images/web/fps-fantasy.webp" alt="First-person fantasy view with a staff and a co-op mage casting at enemies" loading="lazy"><figcaption>Unannounced FPS projects. Concept images.</figcaption></figure>
         </div>
       </div>
     </article>
