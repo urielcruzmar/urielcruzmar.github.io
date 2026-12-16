@@ -2,845 +2,376 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Uriel Cruz — Technical Designer, UE5</title>
+<title>Uriel Cruz, Technical Designer for Unreal Engine 5</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Uriel Cruz — Technical Designer specializing in Unreal Engine 5. C++, Blueprints & GAS. Previously at GRIP Studios, Prague.">
-
+<meta name="description" content="Technical Designer for Unreal Engine 5: FPS characters and weapons, traversal and boss fights. Most recently at GRIP Studios.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Uriel Cruz — Technical Designer, UE5">
-<meta property="og:description" content="Technical Designer specializing in Unreal Engine 5 — C++, Blueprints & GAS. Feature ownership, 3Cs and boss/combat design across AA & AAA titles. Open to collaborations and offers.">
-<meta property="og:image" content="https://img.youtube.com/vi/n6JxVxSHjqE/maxresdefault.jpg">
+<meta property="og:title" content="Uriel Cruz, Technical Designer for Unreal Engine 5">
+<meta property="og:description" content="Combat, traversal and boss fights. Open to new roles and contract work.">
+<meta property="og:image" content="https://urielcruz.dev/images/web/share.jpg">
 <meta property="og:url" content="https://urielcruz.dev">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Uriel Cruz — Technical Designer, UE5">
-<meta name="twitter:description" content="Technical Designer specializing in Unreal Engine 5 — C++, Blueprints & GAS.">
-<meta name="twitter:image" content="https://img.youtube.com/vi/n6JxVxSHjqE/maxresdefault.jpg">
-
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23faf9f5'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-weight='700' font-size='15' fill='%231f3a5f'>UC</text></svg>">
+<meta name="theme-color" content="#161513">
+<link rel="icon" type="image/svg+xml" href="images/web/uc-mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:       #faf9f5;
-    --surface:  #ffffff;
-    --surface2: #f3f1ea;
+    --paper:#f3f1ec; --sheet:#fbfaf7; --ink:#161513; --soft:#57534c; --rule:#d9d4ca;
+    --accent:#b8421a; --accent-dark:#973413; --kd:#ffb000;
+    --wrap:1180px; --pad:clamp(20px,4vw,40px); --r:6px;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; scroll-padding-top:72px; }
+  body{ background:var(--paper); color:var(--ink); font:400 17px/1.6 'Schibsted Grotesk',system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+  img{ display:block; max-width:100%; }
+  a{ color:inherit; text-underline-offset:3px; }
+  a:focus-visible{ outline:3px solid var(--accent); outline-offset:3px; }
+  .wrap{ max-width:calc(var(--wrap) + 2 * var(--pad)); margin:0 auto; padding:0 var(--pad); }
+  .skip{ position:absolute; left:-999px; } .skip:focus{ left:12px; top:12px; z-index:20; background:var(--sheet); padding:10px 14px; }
 
-    --line:     #e4e1d6;
-    --line2:    #d3cfc0;
+  h1,h2,h3{ line-height:1.08; letter-spacing:-.02em; text-wrap:balance; }
+  h1{ font-size:clamp(42px,5vw,64px); font-weight:900; }
+  h2{ font-size:clamp(26px,3vw,34px); font-weight:900; margin-bottom:28px; }
+  h3{ font-size:24px; font-weight:700; }
 
-    --ink:      #201f1a;
-    --ink2:     #5a5850;
-    --ink3:     #918d80;
+  header{ position:sticky; top:0; z-index:10; background:var(--paper); border-bottom:1px solid var(--rule); }
+  .bar{ display:flex; align-items:center; justify-content:space-between; gap:20px; height:68px; }
+  .brand{ display:flex; align-items:center; gap:12px; font-weight:700; text-decoration:none; }
+  .brand img{ width:34px; height:auto; }
+  nav{ display:flex; gap:28px; }
+  nav a{ text-decoration:none; font-size:15px; padding:10px 0; background:linear-gradient(currentColor,currentColor) left calc(100% - 6px)/0 2px no-repeat; transition:background-size .2s; }
+  nav a:hover{ background-size:100% 2px; }
 
-    --accent:   #1f3a5f;
-    --accent2:  #a4762e;
+  .btn{ display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 22px; border-radius:var(--r); border:2px solid currentColor; font-weight:700; font-size:16px; text-decoration:none; transition:background .18s,color .18s,transform .12s; }
+  .btn:hover{ transform:translateY(-2px); } .btn:active{ transform:translateY(0); }
+  .btn.solid{ background:var(--accent); border-color:var(--accent); color:#fff; }
+  .btn.solid:hover{ background:var(--accent-dark); border-color:var(--accent-dark); }
 
-    --font-display: 'Source Serif 4', Georgia, serif;
-    --font-body:    'Inter', sans-serif;
-    --font-mono:    'JetBrains Mono', monospace;
+  /* hero: text on flat dark ground, real project images beside it */
+  .hero{ background:var(--ink); color:var(--paper); padding:56px 0 64px; }
+  .hero .wrap{ display:grid; grid-template-columns:.8fr 1.2fr; gap:48px; align-items:center; }
+  .hero .role{ font-size:21px; font-weight:700; margin:12px 0 16px; }
+  .hero p.lead{ color:#c9c5bc; max-width:30em; }
+  .actions{ display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:28px; }
+  .actions .text{ min-height:48px; display:inline-flex; align-items:center; font-weight:700; padding:0 6px; }
+  .mosaic{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .tile{ position:relative; display:block; overflow:hidden; border-radius:var(--r); aspect-ratio:16/9; background:#262521; }
+  .tile.big{ grid-column:1 / -1; }
+  .tile img{ width:100%; height:100%; object-fit:cover; transition:transform .35s; }
+  .tile:hover img{ transform:scale(1.03); }
+  .tile span{ position:absolute; left:10px; bottom:10px; max-width:calc(100% - 20px); background:var(--paper); color:var(--ink); border-radius:4px; padding:4px 10px; font-size:14px; font-weight:700; line-height:1.35; }
+  @media (prefers-reduced-motion:no-preference){
+    .hero .wrap > *{ animation:enter .6s cubic-bezier(.2,.7,.2,1) both; }
+    .mosaic{ animation-delay:.1s; }
+    @keyframes enter{ from{ opacity:0; transform:translateY(16px); } }
   }
 
-  *,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
-  html{ scroll-behavior:smooth; }
-  body{
-    background:var(--bg); color:var(--ink);
-    font-family:var(--font-body); font-size:16px; line-height:1.65;
-    -webkit-font-smoothing:antialiased;
-  }
-  a{ color:inherit; }
-  .container{ width:100%; max-width:1040px; margin:0 auto; padding:0 40px; }
+  section{ padding:80px 0; border-top:1px solid var(--rule); }
+  section.hero{ border:0; }
 
-  /* ── NAV ── */
-  nav{
-    position:sticky; top:0; z-index:100;
-    background:rgba(250,249,245,0.94); backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--line);
-  }
-  .nav-inner{
-    max-width:1040px; margin:0 auto; padding:0 40px;
-    height:64px; display:flex; justify-content:space-between; align-items:center;
-  }
-  .nav-logo{
-    font-family:var(--font-display); font-weight:700; font-size:19px;
-    letter-spacing:0.3px; text-decoration:none; color:var(--ink);
-  }
-  .nav-logo em{ font-style:italic; color:var(--accent); }
-  .nav-links{ display:flex; gap:26px; list-style:none; }
-  .nav-links a{
-    font-family:var(--font-mono); font-size:11px; letter-spacing:0.8px; text-transform:uppercase;
-    color:var(--ink2); text-decoration:none; padding-bottom:3px;
-    border-bottom:1px solid transparent; transition:color 0.2s, border-color 0.2s;
-  }
-  .nav-links a:hover, .nav-links a.active{ color:var(--accent); border-color:var(--accent); }
+  .job{ display:grid; grid-template-columns:200px 1fr; gap:32px; padding:32px 0; border-top:1px solid var(--rule); }
+  .job:first-of-type{ border-top:2px solid var(--ink); }
+  .when{ font-size:15px; color:var(--soft); }
+  .job h3{ margin-bottom:4px; }
+  .role{ font-weight:500; margin-bottom:10px; }
+  .job ul{ padding-left:18px; color:var(--soft); }
+  .job li{ margin-bottom:6px; }
+  .main .detail{ display:grid; grid-template-columns:1fr 440px; gap:32px; align-items:start; }
+  .project{ font-weight:700; margin-bottom:10px; }
+  .stack{ margin-top:10px; font-size:14px; color:var(--soft); }
+  .trailer{ display:block; text-decoration:none; font-size:14px; font-weight:700; }
+  .illus{ margin-top:22px; } .illus img{ width:100%; aspect-ratio:16/9; border-radius:var(--r); } .illus figcaption{ margin-top:8px; font-size:14px; color:var(--soft); }
+  .trailer figure{ overflow:hidden; border-radius:var(--r); aspect-ratio:16/9; margin-bottom:8px; background:var(--rule); }
+  .trailer img{ width:100%; height:100%; object-fit:cover; transition:transform .35s; } .trailer:hover img{ transform:scale(1.03); }
+  .job.short{ padding:22px 0; }
+  .job.short h3{ font-size:19px; }
+  .job.short p:not(.when){ color:var(--soft); }
 
-  .nav-hamburger{
-    display:none; flex-direction:column; justify-content:center; gap:5px;
-    width:34px; height:34px; cursor:pointer; background:none; border:none; padding:6px;
-  }
-  .nav-hamburger span{ display:block; width:20px; height:1px; background:var(--ink2); transition:all 0.25s ease; }
-  .nav-hamburger.open span:nth-child(1){ transform:translateY(6px) rotate(45deg); background:var(--accent); }
-  .nav-hamburger.open span:nth-child(2){ opacity:0; }
-  .nav-hamburger.open span:nth-child(3){ transform:translateY(-6px) rotate(-45deg); background:var(--accent); }
+  .rows{ border-top:2px solid var(--ink); }
+  .row{ display:grid; grid-template-columns:200px 1fr; gap:32px; padding:15px 0; border-bottom:1px solid var(--rule); }
+  .row dt{ font-weight:700; }
+  .row dd{ color:var(--soft); }
+  .edu{ margin-top:24px; color:var(--soft); }
+  .edu b{ color:var(--ink); }
 
-  .nav-mobile-overlay{
-    display:none; position:fixed; inset:0; background:rgba(250,249,245,0.98);
-    z-index:150; flex-direction:column; align-items:center; justify-content:center; gap:6px;
-    opacity:0; transition:opacity 0.25s ease;
-  }
-  .nav-mobile-overlay.open{ opacity:1; }
-  .nav-mobile-overlay a{
-    font-family:var(--font-display); font-size:28px; font-weight:600;
-    color:var(--ink); text-decoration:none; padding:10px 24px;
-  }
-  .nav-mobile-overlay a:hover{ color:var(--accent); }
+  .plugins{ background:var(--ink); color:var(--paper); border:0; }
+  .plugins a:focus-visible{ outline-color:var(--kd); }
+  .split{ display:grid; grid-template-columns:1.25fr .75fr; gap:48px; align-items:start; }
+  .second{ margin-top:72px; padding-top:56px; border-top:1px solid #3a3833; }
+  .shot{ display:block; overflow:hidden; border-radius:var(--r); }
+  .shot img{ width:100%; aspect-ratio:16/9; object-fit:cover; transition:transform .35s; } .shot:hover img{ transform:scale(1.025); }
+  .pair{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
+  .pair img{ width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:var(--r); }
+  .soon{ display:inline-block; background:var(--kd); color:var(--ink); border-radius:4px; padding:3px 10px; font-size:14px; font-weight:700; margin-bottom:12px; }
+  .plugins h3{ font-size:clamp(24px,2.6vw,30px); margin-bottom:12px; }
+  .plugins p, .plugins li{ color:#c9c5bc; }
+  .plugins ul{ list-style:none; margin-top:20px; }
+  .plugins li{ padding:11px 0; border-top:1px solid #3a3833; font-size:16px; }
+  .plugins .btn.solid{ background:var(--kd); border-color:var(--kd); color:var(--ink); }
+  .plugins .btn.solid:hover{ background:#e89f00; border-color:#e89f00; }
+  .plinks{ display:flex; flex-wrap:wrap; align-items:center; gap:12px 22px; margin-top:20px; }
+  .plinks a:not(.btn){ font-weight:700; min-height:44px; display:inline-flex; align-items:center; }
 
-  /* ── HERO / LETTERHEAD ── */
-  #hero{ padding:96px 0 64px; }
-  .hero-kicker{
-    font-family:var(--font-mono); font-size:11px; letter-spacing:2.5px; text-transform:uppercase;
-    color:var(--accent2); margin-bottom:22px;
-  }
-  .hero-name{
-    font-family:var(--font-display); font-weight:700;
-    font-size:clamp(48px,7vw,84px); line-height:1.02; letter-spacing:-0.5px;
-    margin-bottom:14px;
-  }
-  .hero-role{
-    font-family:var(--font-display); font-style:italic; font-weight:500;
-    font-size:clamp(20px,2.4vw,27px); color:var(--accent); margin-bottom:28px;
-  }
-  .hero-rule{ width:100%; height:1px; background:var(--line2); margin:28px 0; }
-  .hero-meta{
-    display:flex; flex-wrap:wrap; gap:28px; align-items:center; margin-bottom:34px;
-  }
-  .hero-meta-item{
-    font-family:var(--font-mono); font-size:12px; color:var(--ink2); letter-spacing:0.3px;
-    display:flex; align-items:center; gap:8px;
-  }
-  .hero-meta-item b{ color:var(--ink); font-weight:500; }
-  .hero-desc{ font-size:17px; line-height:1.8; color:var(--ink2); max-width:620px; margin-bottom:36px; }
-  .hero-cta{ display:flex; gap:14px; flex-wrap:wrap; }
+  .book{ display:grid; grid-template-columns:220px 1fr; gap:40px; align-items:center; }
+  .book img{ width:100%; border-radius:var(--r); box-shadow:0 12px 30px rgba(22,21,19,.18); }
+  .book h2{ margin-bottom:12px; }
+  .book p{ color:var(--soft); } .book p b{ color:var(--ink); }
+  .games{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .game{ display:grid; grid-template-columns:130px 1fr; gap:14px; align-items:center; text-decoration:none; transition:transform .18s; }
+  .game:hover{ transform:translateY(-2px); }
+  .game img{ width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:var(--r); }
+  .game b{ display:block; line-height:1.3; }
+  .game span{ color:var(--soft); font-size:14px; }
+  .note{ margin-top:28px; color:var(--soft); font-size:15px; }
 
-  .btn-primary{
-    padding:13px 26px; background:var(--accent); color:#fff;
-    font-family:var(--font-mono); font-size:11px; font-weight:500;
-    letter-spacing:1.5px; text-transform:uppercase; text-decoration:none;
-    display:inline-flex; align-items:center; gap:9px;
-    transition:background 0.2s, transform 0.15s;
+  .contact{ background:var(--accent); color:#fff; border:0; }
+  .contact h2{ margin-bottom:10px; }
+  .mail{ display:inline-block; margin:16px 0 28px; font-size:clamp(26px,4.4vw,52px); font-weight:900; letter-spacing:-.02em; overflow-wrap:anywhere; }
+  .links{ display:flex; flex-wrap:wrap; gap:8px 28px; }
+  .links a{ min-height:44px; display:inline-flex; align-items:center; font-weight:700; }
+  .contact a:focus-visible{ outline-color:#fff; }
+  footer{ padding:28px 0; font-size:14px; color:var(--soft); }
+
+  @media (max-width:1020px){
+    .hero .wrap, .split{ grid-template-columns:1fr; }
+    .main .detail{ grid-template-columns:1fr; gap:18px; }
+    .trailer, .illus{ max-width:480px; }
+    .games{ grid-template-columns:1fr; }
   }
-  .btn-primary:hover{ background:#152c49; transform:translateY(-1px); }
-  .btn-secondary{
-    padding:13px 26px; background:transparent; border:1px solid var(--line2); color:var(--ink);
-    font-family:var(--font-mono); font-size:11px; letter-spacing:1.5px; text-transform:uppercase;
-    text-decoration:none; transition:all 0.2s;
-  }
-  .btn-secondary:hover{ border-color:var(--accent); color:var(--accent); }
-
-  /* ── SECTIONS ── */
-  section{ padding:76px 0; border-top:1px solid var(--line); }
-  #hero{ border-top:none; }
-  .section-label{
-    font-family:var(--font-mono); font-size:11px; letter-spacing:2.5px; text-transform:uppercase;
-    color:var(--accent2); margin-bottom:12px;
-  }
-  .section-title{
-    font-family:var(--font-display); font-weight:700; font-size:clamp(28px,3.2vw,38px);
-    letter-spacing:-0.3px; margin-bottom:44px;
-  }
-  .section-title em{ font-style:italic; color:var(--accent); }
-
-  /* ── ABOUT ── */
-  .about-grid{ display:grid; grid-template-columns:1.15fr 0.85fr; gap:72px; align-items:start; }
-  .about-text{ font-size:16px; line-height:1.85; color:var(--ink2); margin-bottom:18px; }
-  .about-focus{ margin-top:28px; }
-  .about-focus-label{ font-family:var(--font-mono); font-size:11px; letter-spacing:1.5px; text-transform:uppercase; color:var(--ink3); margin-bottom:12px; }
-  .focus-tags{ display:flex; flex-wrap:wrap; gap:8px; }
-  .focus-tag{
-    font-family:var(--font-mono); font-size:11px; letter-spacing:0.3px;
-    padding:6px 12px; background:var(--surface2); border:1px solid var(--line); color:var(--ink2);
-  }
-
-  .stat-block{ display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); margin-bottom:40px; }
-  .stat{ background:var(--surface); padding:22px 20px; }
-  .stat-num{ font-family:var(--font-display); font-size:36px; font-weight:700; line-height:1; margin-bottom:6px; }
-  .stat-num em{ font-style:italic; color:var(--accent); }
-  .stat-label{ font-family:var(--font-mono); font-size:10px; color:var(--ink3); letter-spacing:1.2px; text-transform:uppercase; }
-
-  .lang-row{ display:flex; justify-content:space-between; align-items:baseline; padding:11px 0; border-bottom:1px solid var(--line); }
-  .lang-row:last-child{ border-bottom:none; }
-  .lang-name{ font-size:15px; color:var(--ink); }
-  .lang-level{ font-family:var(--font-mono); font-size:10px; color:var(--accent); letter-spacing:1.2px; text-transform:uppercase; }
-  .lang-level.dim{ color:var(--ink3); }
-
-  /* ── EXPERIENCE (timeline) ── */
-  .timeline{ position:relative; padding-left:26px; }
-  .timeline::before{ content:''; position:absolute; left:0; top:8px; bottom:8px; width:1px; background:var(--line2); }
-  .exp-item{ position:relative; padding-bottom:52px; }
-  .exp-item:last-child{ padding-bottom:0; }
-  .exp-dot{
-    position:absolute; left:-30px; top:6px; width:9px; height:9px; border-radius:50%;
-    background:var(--surface); border:2px solid var(--accent);
-  }
-  .exp-item.is-current .exp-dot{ background:var(--accent); }
-  .exp-date{ font-family:var(--font-mono); font-size:11px; color:var(--ink3); letter-spacing:0.5px; margin-bottom:8px; }
-  .exp-company{
-    font-family:var(--font-display); font-size:24px; font-weight:700; letter-spacing:-0.2px;
-    display:flex; align-items:center; gap:12px; margin-bottom:4px; flex-wrap:wrap;
-  }
-  .exp-company a{ text-decoration:none; color:inherit; border-bottom:1px solid transparent; transition:border-color 0.2s, color 0.2s; }
-  .exp-company a:hover{ color:var(--accent); border-color:var(--accent); }
-  .exp-badge{
-    font-family:var(--font-mono); font-size:9px; letter-spacing:1.5px; text-transform:uppercase;
-    padding:3px 9px; background:var(--accent); color:#fff;
-  }
-  .exp-badge.outline{ background:transparent; color:var(--accent2); border:1px solid var(--accent2); }
-  .exp-location{ font-family:var(--font-mono); font-size:11px; color:var(--ink3); margin-bottom:18px; }
-
-  .exp-role-block{ margin-bottom:22px; }
-  .exp-role-block:last-child{ margin-bottom:0; }
-  .exp-role-title{ font-size:15px; font-weight:600; color:var(--ink); margin-bottom:2px; }
-  .exp-role-date{ font-family:var(--font-mono); font-size:10px; color:var(--ink3); letter-spacing:0.4px; margin-bottom:10px; }
-  .exp-bullets{ list-style:none; display:flex; flex-direction:column; gap:8px; margin-bottom:12px; }
-  .exp-bullets li{ font-size:14.5px; color:var(--ink2); line-height:1.65; padding-left:18px; position:relative; }
-  .exp-bullets li::before{ content:'—'; position:absolute; left:0; color:var(--ink3); }
-  .exp-project{ font-family:var(--font-mono); font-size:10px; letter-spacing:1px; text-transform:uppercase; color:var(--ink3); }
-  .exp-project em{ font-style:normal; color:var(--accent2); }
-
-  .exp-video{
-    margin-top:16px; position:relative; width:100%; max-width:320px; aspect-ratio:16/9;
-    overflow:hidden; border:1px solid var(--line2); display:block; text-decoration:none;
-  }
-  .exp-video img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.35s; }
-  .exp-video:hover img{ transform:scale(1.03); }
-  .exp-video-play{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
-  .exp-video-play svg{ width:38px; height:38px; filter:drop-shadow(0 1px 4px rgba(0,0,0,0.5)); }
-  .exp-video-label{
-    position:absolute; bottom:0; left:0; right:0; padding:7px 10px;
-    background:linear-gradient(to top, rgba(0,0,0,0.75), transparent);
-    font-family:var(--font-mono); font-size:9px; letter-spacing:1px; text-transform:uppercase; color:#fff;
-  }
-
-  /* Early background block */
-  .bg-block{ background:var(--surface2); border:1px solid var(--line); padding:26px 28px; margin-top:8px; }
-  .bg-block-label{ font-family:var(--font-mono); font-size:10px; letter-spacing:1.5px; text-transform:uppercase; color:var(--ink3); margin-bottom:14px; }
-  .bg-row{ display:flex; justify-content:space-between; gap:20px; padding:10px 0; border-bottom:1px solid var(--line); flex-wrap:wrap; }
-  .bg-row:last-child{ border-bottom:none; }
-  .bg-row-left b{ font-size:14.5px; font-weight:600; }
-  .bg-row-left span{ display:block; font-size:13px; color:var(--ink2); margin-top:2px; }
-  .bg-row-right{ font-family:var(--font-mono); font-size:11px; color:var(--ink3); white-space:nowrap; }
-
-  /* ── SKILLS ── */
-  .skills-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
-  .skill-card{ background:var(--surface); padding:28px 26px; }
-  .skill-card-num{ font-family:var(--font-mono); font-size:11px; color:var(--accent2); letter-spacing:1px; margin-bottom:10px; }
-  .skill-card-title{ font-family:var(--font-display); font-size:18px; font-weight:700; margin-bottom:14px; }
-  .skill-tags{ display:flex; flex-wrap:wrap; gap:6px; }
-  .skill-tag{ font-family:var(--font-mono); font-size:10.5px; padding:4px 10px; background:var(--surface2); border:1px solid var(--line); color:var(--ink2); }
-
-  /* ── PROJECTS ── */
-  .projects-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
-  .project-card{ background:var(--surface); text-decoration:none; color:inherit; display:block; transition:background 0.2s; }
-  .project-card:hover{ background:var(--surface2); }
-  .project-card-img{ width:100%; aspect-ratio:16/9; overflow:hidden; border-bottom:1px solid var(--line); }
-  .project-card-img img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.4s; }
-  .project-card:hover .project-card-img img{ transform:scale(1.03); }
-  .project-card-body{ padding:22px 24px 26px; }
-  .project-cat{ font-family:var(--font-mono); font-size:9.5px; letter-spacing:1.8px; text-transform:uppercase; color:var(--ink3); margin-bottom:8px; }
-  .project-name{ font-family:var(--font-display); font-size:22px; font-weight:700; margin-bottom:8px; display:flex; align-items:center; gap:8px; }
-  .project-name .arrow{ font-size:15px; color:var(--accent2); }
-  .project-desc{ font-size:13.5px; color:var(--ink2); line-height:1.7; margin-bottom:16px; }
-  .project-tech{ display:flex; gap:6px; flex-wrap:wrap; }
-  .tech-tag{ font-family:var(--font-mono); font-size:9.5px; letter-spacing:0.5px; padding:4px 9px; border:1px solid var(--line2); color:var(--ink3); }
-
-  /* ── PLUGINS ── */
-  .plugin-card{ background:var(--surface); border:1px solid var(--line); display:flex; flex-direction:column; }
-  .plugin-card-img{ width:100%; aspect-ratio:16/9; overflow:hidden; border-bottom:1px solid var(--line); }
-  .plugin-card-img img{ width:100%; height:100%; object-fit:cover; display:block; }
-  .plugin-card-body{ padding:26px 28px; }
-  .plugin-status{
-    display:inline-flex; align-items:center; gap:7px; font-family:var(--font-mono); font-size:9.5px;
-    letter-spacing:1.8px; text-transform:uppercase; padding:4px 11px; background:var(--accent); color:#fff; margin-bottom:16px;
-  }
-  .plugin-engine{ font-family:var(--font-mono); font-size:10.5px; letter-spacing:1px; text-transform:uppercase; color:var(--ink3); margin-bottom:8px; }
-  .plugin-name{ font-family:var(--font-display); font-size:26px; font-weight:700; margin-bottom:10px; }
-  .plugin-tagline{ font-size:14.5px; color:var(--ink2); line-height:1.7; margin-bottom:18px; }
-  .plugin-features{ list-style:none; display:flex; flex-direction:column; gap:7px; margin-bottom:22px; }
-  .plugin-features li{ font-size:13.5px; color:var(--ink2); line-height:1.55; padding-left:16px; position:relative; }
-  .plugin-features li::before{ content:'—'; position:absolute; left:0; color:var(--ink3); }
-  .plugin-footer{ display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding-top:16px; border-top:1px solid var(--line); }
-  .plugin-tags{ display:flex; gap:6px; flex-wrap:wrap; }
-  .plugin-link{ font-family:var(--font-mono); font-size:10px; letter-spacing:1.5px; text-transform:uppercase; color:var(--accent); text-decoration:none; }
-  .plugin-link:hover{ text-decoration:underline; }
-
-  /* ── CREDENTIALS (Certifications / Honors) ── */
-  .cred-grid{ display:grid; grid-template-columns:1fr 1fr; gap:60px; }
-  .cred-list{ display:flex; flex-direction:column; }
-  .cred-row{ padding:14px 0; border-bottom:1px solid var(--line); display:flex; gap:14px; align-items:baseline; }
-  .cred-row:last-child{ border-bottom:none; }
-  .cred-row-mark{ font-family:var(--font-mono); font-size:11px; color:var(--accent2); flex-shrink:0; }
-  .cred-row-text{ font-size:14.5px; color:var(--ink); line-height:1.5; }
-
-  /* ── EDUCATION ── */
-  .edu-row{ display:grid; grid-template-columns:200px 1fr; gap:24px; padding:20px 0; border-bottom:1px solid var(--line); }
-  .edu-row:first-child{ border-top:1px solid var(--line); }
-  .edu-date{ font-family:var(--font-mono); font-size:11px; color:var(--ink3); padding-top:2px; }
-  .edu-name{ font-size:15.5px; font-weight:600; margin-bottom:3px; }
-  .edu-detail{ font-size:13.5px; color:var(--ink2); }
-
-  /* ── CONTACT ── */
-  #contact{ background:var(--surface2); text-align:center; }
-  .contact-title{
-    font-family:var(--font-display); font-weight:700; font-style:italic;
-    font-size:clamp(38px,6vw,64px); line-height:1.1; margin-bottom:36px;
-  }
-  .contact-links{ display:flex; gap:24px; justify-content:center; flex-wrap:wrap; margin-bottom:36px; }
-  .contact-link{
-    font-family:var(--font-mono); font-size:11px; letter-spacing:1.2px; text-transform:uppercase;
-    color:var(--ink2); text-decoration:none; border-bottom:1px solid transparent; transition:color 0.2s, border-color 0.2s;
-    display:flex; align-items:center; gap:6px;
-  }
-  .contact-link:hover{ color:var(--accent); border-color:var(--accent); }
-
-  /* ── FOOTER ── */
-  footer{ background:var(--bg); padding:26px 0; border-top:1px solid var(--line); }
-  .footer-copy{ font-family:var(--font-mono); font-size:10px; color:var(--ink3); letter-spacing:1px; text-transform:uppercase; }
-
-  /* ── REVEAL ── */
-  .reveal{ opacity:1; transform:translateY(0); transition:opacity 0.5s ease, transform 0.5s ease; }
-  .js-ready .reveal{ opacity:0; transform:translateY(14px); }
-  .js-ready .reveal.visible{ opacity:1; transform:translateY(0); }
-
-  @media (prefers-reduced-motion: reduce){
-    .reveal, .js-ready .reveal{ opacity:1 !important; transform:none !important; transition:none !important; }
-  }
-
-  /* ── MOBILE ── */
-  @media (max-width:768px){
-    .nav-inner{ padding:0 20px; }
-    .nav-links{ display:none; }
-    .nav-hamburger{ display:flex; }
-    .nav-mobile-overlay{ display:flex; }
-    .container{ padding:0 20px; }
-    #hero{ padding:56px 0 44px; }
+  @media (max-width:640px){
+    nav{ gap:12px; } nav a{ font-size:13.5px; } .brand span{ display:none; }
+    .actions .btn{ flex:1 1 100%; }
+    .job, .row{ grid-template-columns:1fr; gap:6px; }
+    .book{ grid-template-columns:1fr; gap:24px; } .book img{ width:180px; }
+    .tile span{ font-size:12px; left:6px; bottom:6px; padding:2px 7px; }
     section{ padding:56px 0; }
-    .about-grid{ grid-template-columns:1fr; gap:40px; }
-    .skills-grid{ grid-template-columns:1fr; }
-    .projects-grid{ grid-template-columns:1fr; }
-    .cred-grid{ grid-template-columns:1fr; gap:8px; }
-    .edu-row{ grid-template-columns:1fr; gap:4px; }
-    .stat-block{ grid-template-columns:1fr 1fr; }
-    footer .container{ flex-direction:column; gap:10px; text-align:center; }
+    .hero{ padding:40px 0 48px; }
   }
+  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } *{ transition:none !important; } }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<nav>
-  <div class="nav-inner">
-    <a href="#hero" class="nav-logo">Uriel <em>Cruz</em></a>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#credentials">Credentials</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <button class="nav-hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img src="images/web/uc-mark.svg" alt="" width="34" height="29"><span>Uriel Cruz</span></a>
+    <nav aria-label="Main">
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#plugins">Plugins</a>
+      <a href="#games">Games</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </div>
-</nav>
+</header>
 
-<div class="nav-mobile-overlay" id="mobileNav" role="dialog" aria-label="Navigation">
-  <a href="#about" class="mobile-nav-link">About</a>
-  <a href="#experience" class="mobile-nav-link">Experience</a>
-  <a href="#skills" class="mobile-nav-link">Skills</a>
-  <a href="#projects" class="mobile-nav-link">Projects</a>
-  <a href="#credentials" class="mobile-nav-link">Credentials</a>
-  <a href="#contact" class="mobile-nav-link">Contact</a>
-</div>
-
-<!-- HERO -->
-<section id="hero">
-  <div class="container">
-    <div class="hero-kicker">Portfolio — Technical Design</div>
-    <h1 class="hero-name">Uriel Cruz</h1>
-    <p class="hero-role">Technical Designer, Unreal Engine 5</p>
-    <div class="hero-rule"></div>
-    <div class="hero-meta">
-      <span class="hero-meta-item"><b>Spain</b> — previously based in Prague</span>
-      <span class="hero-meta-item"><a href="mailto:urielcruz@proton.me">urielcruz@proton.me</a></span>
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Uriel Cruz</h1>
+      <p class="role">Technical Designer, Unreal Engine 5</p>
+      <p class="lead">4+ years in Unreal gameplay. At GRIP Studios I worked on first-person characters and weapons, and on boss fights for Tomb Raider: Legacy of Atlantis. Open to new roles and contract work.</p>
+      <div class="actions">
+        <a class="btn solid" href="mailto:urielcruz@proton.me">Email me</a>
+        <a class="btn" href="files/URIEL_CRUZ_CV.pdf" download>Download CV</a>
+        <a class="text" href="https://www.linkedin.com/in/urielcruz/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
     </div>
-    <p class="hero-desc">
-      Previously at GRIP Studios, where I took full feature ownership of core player mechanics, 3C systems, and interactive gameplay features across AA &amp; AAA projects. Now working as an independent developer on original games and my own tools, and open to collaborations and offers. Experienced in multi-phase boss encounters, technical prototyping, and authoring modular gameplay architecture (TDDs).
-    </p>
-    <div class="hero-cta">
-      <a href="mailto:urielcruz@proton.me" class="btn-primary">Get in touch →</a>
-      <!-- Download CV disabled until the PDF is regenerated
-      <a href="files/URIEL_CRUZ_CV.pdf" class="btn-secondary" download>Download CV</a>
-      -->
+    <div class="mosaic">
+      <a class="tile big" href="#grip"><img src="https://img.youtube.com/vi/n6JxVxSHjqE/maxres1.jpg" alt="Tomb Raider: Legacy of Atlantis"><span>Tomb Raider: Legacy of Atlantis, at GRIP</span></a>
+      <a class="tile" href="#grip"><img src="images/web/fps.webp" alt="Concept image of a first-person shooter"><span>Unannounced FPS</span></a>
+      <a class="tile" href="#plugins"><img src="images/web/loco-09_Climb.jpg" alt="KD: Locomotion and Parkour"><span>My parkour plugin</span></a>
     </div>
   </div>
 </section>
 
-<!-- ABOUT -->
-<section id="about">
-  <div class="container">
-  <div class="section-label">About</div>
-  <h2 class="section-title">Gameplay <em>Architect</em></h2>
-  <div class="about-grid">
-    <div class="reveal">
-      <p class="about-text">
-        Technical Designer specialized in Unreal Engine 5 (C++, Blueprints, GAS), with a proven track record across AA and AAA development. I bridge design vision and technical execution — from rapid prototype to polished, shipping-ready feature — with particular depth in combat systems, multi-phase boss encounters, and advanced locomotion built on Motion Matching.
-      </p>
-      <p class="about-text">
-        Core focus is feature ownership: taking a system from concept through TDD, prototyping, and production hardening, while keeping the architecture modular and reusable across teams.
-      </p>
-      <div class="about-focus">
-        <div class="about-focus-label">Core Focus</div>
-        <div class="focus-tags">
-          <span class="focus-tag">Feature Ownership</span>
-          <span class="focus-tag">3Cs & Player Mechanics</span>
-          <span class="focus-tag">Boss & Combat Design</span>
-          <span class="focus-tag">UE5 Architecture</span>
+<section id="experience">
+  <div class="wrap">
+    <h2>Where I've worked</h2>
+
+    <article class="job main" id="grip">
+      <p class="when">April 2025 to October 2026<br>Prague, Czechia</p>
+      <div class="detail">
+        <div>
+          <h3><a href="https://grip-studios.com" target="_blank" rel="noopener noreferrer">GRIP Studios</a></h3>
+          <p class="role">Technical Designer</p>
+          <p class="project">Tomb Raider: Legacy of Atlantis and several unannounced FPS projects</p>
+          <ul>
+            <li>Developed first-person character and weapon systems for several unannounced FPS projects, co-op and single player.</li>
+            <li>Designed and scripted multi-phase boss fights and AI for Tomb Raider: Legacy of Atlantis.</li>
+            <li>Led technical design for 3C systems and player mechanics on unannounced titles.</li>
+            <li>Prototyped combat and movement systems.</li>
+            <li>Wrote technical design documents that were reused across the studio.</li>
+          </ul>
+          <p class="stack">UE5, C++, Blueprints, GAS, Perforce</p>
+        </div>
+        <div>
+          <a class="trailer" href="https://www.youtube.com/watch?v=n6JxVxSHjqE" target="_blank" rel="noopener noreferrer"><figure><img src="https://img.youtube.com/vi/n6JxVxSHjqE/maxresdefault.jpg" alt="" loading="lazy"></figure>Watch the Tomb Raider trailer</a>
+          <figure class="illus"><img src="images/web/fps.webp" alt="First-person shooter view with a co-op teammate in a test range" loading="lazy"><figcaption>Unannounced FPS projects, co-op and single player. Concept image.</figcaption></figure>
         </div>
       </div>
-    </div>
+    </article>
 
-    <div class="reveal" style="transition-delay:0.1s;">
-      <div class="stat-block">
-        <div class="stat">
-          <div class="stat-num">4<em>+</em></div>
-          <div class="stat-label">Years in games</div>
+    <article class="job main" id="daloar">
+      <p class="when">December 2023 to December 2024<br>Valladolid, Spain</p>
+      <div class="detail">
+        <div>
+          <h3><a href="https://daloar.com" target="_blank" rel="noopener noreferrer">DALOAR Studios</a></h3>
+          <p class="role">Technical Designer</p>
+          <p class="project">Unannounced AAA title</p>
+          <ul>
+            <li>Built a Motion Matching system and context-aware parkour: climb, mantle and vault.</li>
+            <li>Implemented network-replicated abilities with the Gameplay Ability System.</li>
+            <li>Also helped with QA on <a href="https://www.youtube.com/watch?v=cvD76zgljNY" target="_blank" rel="noopener noreferrer">The Occultist</a>.</li>
+          </ul>
+          <p class="stack">UE5, C++, GAS, Motion Matching</p>
         </div>
-        <div class="stat">
-          <div class="stat-num">4</div>
-          <div class="stat-label">Studios</div>
+        <a class="trailer" href="https://www.youtube.com/watch?v=cvD76zgljNY" target="_blank" rel="noopener noreferrer"><figure><img src="https://img.youtube.com/vi/cvD76zgljNY/maxresdefault.jpg" alt="" loading="lazy"></figure>Watch The Occultist trailer</a>
+      </div>
+    </article>
+
+    <article class="job main" id="orengi">
+      <p class="when">November 2022 to June 2023<br>Remote, Spain</p>
+      <div class="detail">
+        <div>
+          <h3><a href="https://gamespain.es/listing/orenji-games-2/" target="_blank" rel="noopener noreferrer">Orengi Games</a></h3>
+          <p class="role">Technical Designer</p>
+          <p class="project">Tears of Elara</p>
+          <ul>
+            <li>Built interaction systems, state-based AI, level scripting and editor utilities for designers.</li>
+            <li>Implemented core combat, progression systems and UI integration.</li>
+          </ul>
+          <p class="stack">UE5, Blueprints, C++</p>
         </div>
-        <div class="stat">
-          <div class="stat-num">AA<em>A</em></div>
-          <div class="stat-label">Track record</div>
+        <a class="trailer" href="https://www.youtube.com/watch?v=A-7O4F_XoZs" target="_blank" rel="noopener noreferrer"><figure><img src="https://img.youtube.com/vi/A-7O4F_XoZs/maxresdefault.jpg" alt="" loading="lazy"></figure>Watch the Tears of Elara trailer</a>
+      </div>
+    </article>
+    <article class="job main" id="hechiceria">
+      <p class="when">January 2022 to March 2023</p>
+      <div class="detail">
+        <div>
+          <h3><a href="https://hechicer-ia.com" target="_blank" rel="noopener noreferrer">HechicerIA</a></h3>
+          <p class="role">Unreal Engine Developer</p>
+          <p class="project">Current Anima</p>
+          <ul>
+            <li>Led the migration from Unity to UE5, setting up pipelines, coding standards and Perforce workflows.</li>
+            <li>Trained and mentored the team on Blueprint and C++ practices and plugin integration.</li>
+          </ul>
+          <p class="stack">UE5, Unity, C++, Blueprints</p>
         </div>
-        <div class="stat">
-          <div class="stat-num">UE<em>5</em></div>
-          <div class="stat-label">Specialized</div>
+        <a class="trailer" href="https://www.youtube.com/watch?v=kGrSYJymiM4" target="_blank" rel="noopener noreferrer"><figure><img src="https://img.youtube.com/vi/kGrSYJymiM4/maxresdefault.jpg" alt="" loading="lazy"></figure>Watch the Current Anima trailer</a>
+      </div>
+    </article>
+    <article class="job short">
+      <p class="when">2019 to 2020</p>
+      <div>
+        <h3>Before games</h3>
+        <p>Software developer at Everis and web developer at Verkia.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>What I work with</h2>
+    <dl class="rows">
+      <div class="row"><dt>Engines and code</dt><dd>Unreal Engine 4 and 5, Unity, C++, C#, Blueprints, Python</dd></div>
+      <div class="row"><dt>Key technologies</dt><dd>Gameplay Ability System, Motion Matching, AI Behavior Trees, physics, replication</dd></div>
+      <div class="row"><dt>Design</dt><dd>FPS character and weapons, combat and boss design, 3Cs, level design, feature ownership, team mentoring</dd></div>
+      <div class="row"><dt>Tools</dt><dd>Perforce, Git, Jira, RenderDoc, profilers</dd></div>
+    </dl>
+    <p class="edu"><b>Tokio School:</b> Video Game Programming with Unreal (Master) and Video Game Design, 2020 to 2022.<br><b>Languages:</b> Spanish, English, Catalan and some French.</p>
+  </div>
+</section>
+
+<section class="plugins" id="plugins">
+  <div class="wrap">
+    <h2>Unreal plugins I make</h2>
+
+    <div class="split">
+      <div>
+        <a class="shot" href="https://github.com/urielcruzmar/kd-locomotion" target="_blank" rel="noopener noreferrer"><img src="images/web/loco-09_Climb.jpg" alt="A mannequin climbing a tall block" loading="lazy"></a>
+        <div class="pair">
+          <img src="images/web/loco-06_Vault.jpg" alt="Vaulting an obstacle" loading="lazy">
+          <img src="images/web/loco-14_WallRun.jpg" alt="Running along a wall" loading="lazy">
         </div>
       </div>
       <div>
-        <div class="about-focus-label" style="margin-bottom:8px;">Languages</div>
-        <div>
-          <div class="lang-row"><span class="lang-name">Spanish</span><span class="lang-level">Native / Bilingual</span></div>
-          <div class="lang-row"><span class="lang-name">English</span><span class="lang-level">Full Professional</span></div>
-          <div class="lang-row"><span class="lang-name">Catalan</span><span class="lang-level dim">Professional Working</span></div>
-          <div class="lang-row"><span class="lang-name">French</span><span class="lang-level dim">Limited Working</span></div>
+        <span class="soon">Coming to Fab</span>
+        <h3>KD: Locomotion &amp; Parkour</h3>
+        <p>A character that walks, runs and jumps, then vaults, climbs, hangs, slides and runs along walls.</p>
+        <ul>
+          <li>Thirteen parkour moves, fitted to each obstacle</li>
+          <li>Its own motion matching, with 229 locomotion clips</li>
+          <li>UE 5.8 and 5.9, Windows</li>
+        </ul>
+        <p class="plinks"><a class="btn solid" href="https://urielcruzmar.github.io/kd-locomotion/" target="_blank" rel="noopener noreferrer">Read the manual</a><a href="https://github.com/urielcruzmar/kd-locomotion" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+      </div>
+    </div>
+
+    <div class="split second">
+      <div>
+        <a class="shot" href="https://github.com/urielcruzmar/kd-traversal-sense" target="_blank" rel="noopener noreferrer"><img src="images/web/sense-17_DebugDrawing.jpg" alt="The plugin's debug drawing measuring a ledge" loading="lazy"></a>
+        <div class="pair">
+          <img src="images/web/sense-06_Face.jpg" alt="Sensing the face of a wall" loading="lazy">
+          <img src="images/web/sense-11_GapUp.jpg" alt="Sensing a gap" loading="lazy">
         </div>
       </div>
+      <div>
+        <h3>KD: Traversal Sense</h3>
+        <p>The sensing layer on its own: one call returns ledges, overhangs, walls, drops and gaps.</p>
+        <ul>
+          <li>No movement logic, animation code or dependencies</li>
+          <li>Output ready for Motion Warping</li>
+          <li>Version 2.1, UE 5.7 and 5.8, Windows</li>
+        </ul>
+        <p class="plinks"><a class="btn solid" href="https://www.fab.com/listings/bdd629ed-c035-4c87-bef2-46e13150bf66" target="_blank" rel="noopener noreferrer">Get it on Fab</a><a href="https://urielcruzmar.github.io/kd-traversal-sense/" target="_blank" rel="noopener noreferrer">Manual</a><a href="https://github.com/urielcruzmar/kd-traversal-sense" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+      </div>
     </div>
-  </div>
   </div>
 </section>
 
-<!-- EXPERIENCE -->
-<section id="experience">
-  <div class="container">
-  <div class="section-label">Experience</div>
-  <h2 class="section-title">Career <em>Timeline</em></h2>
-
-  <div class="timeline">
-
-    <div class="exp-item is-current reveal">
-      <div class="exp-dot"></div>
-      <div class="exp-date">January 2026 — Present · 10 months</div>
-      <div class="exp-company">
-        Independent Game Developer
-        <span class="exp-badge">Current</span>
-      </div>
-      <div class="exp-role-block" style="margin-bottom:0;">
-        <div class="exp-role-title">Solo Developer · Own Games &amp; Tools</div>
-        <ul class="exp-bullets">
-          <li>Developing original games on my own: architecture, C++/Blueprint gameplay programming, and technical design end to end</li>
-          <li>Building my own tools and plugins, such as KD: Traversal Sense, published on Fab</li>
-          <li>Covering the full production cycle: prototyping, 3C systems, gameplay mechanics, and optimization</li>
-          <li>Open to collaborations, contract work, and offers</li>
-        </ul>
-        <div class="exp-project">Projects: <em>Fragmented Iron</em>, <em>Hypoxia</em> · UE5, C++, Blueprints, Game Design</div>
-      </div>
+<section id="book">
+  <div class="wrap book">
+    <a href="https://www.amazon.es/dp/1837639760" target="_blank" rel="noopener noreferrer"><img src="images/portfolio/AVUE5Review.jpg" alt="Cover of Architectural Visualization in Unreal Engine 5" loading="lazy"></a>
+    <div>
+      <h2>Technical reviewer of a published book</h2>
+      <p><b>Architectural Visualization in Unreal Engine 5</b>, by Ludovico Palmeri, published by Packt.</p>
+      <p class="plinks"><a class="btn" href="https://www.amazon.es/dp/1837639760" target="_blank" rel="noopener noreferrer">See the book</a></p>
     </div>
-
-    <div class="exp-item reveal">
-      <div class="exp-dot"></div>
-      <div class="exp-date">April 2025 — October 2026 · 1 yr 6 mo</div>
-      <div class="exp-company">
-        <a href="https://grip-studios.com" target="_blank" rel="noopener noreferrer">GRIP Studios</a>
-      </div>
-      <div class="exp-location">Prague, Czechia</div>
-
-      <div class="exp-role-block">
-        <div class="exp-role-title">Technical Designer (UE5)</div>
-        <div class="exp-role-date">April 2026 — October 2026 · 6 months</div>
-        <ul class="exp-bullets">
-          <li>Spearheaded technical design for primary 3C systems, player mechanics, and interactive features from concept to production</li>
-          <li>Authored comprehensive Technical Design Documents (TDDs) and built modular, scalable gameplay frameworks</li>
-          <li>Partnered with lead designers, animation, and engineering to align technical execution with game vision</li>
-        </ul>
-        <div class="exp-project">Projects: <em>Unannounced AAA Titles</em> · UE5, C++, Blueprints, GAS, Perforce</div>
-      </div>
-
-      <div class="exp-role-block">
-        <div class="exp-role-title">Technical Designer (UE5)</div>
-        <div class="exp-role-date">April 2025 — March 2026 · 1 year</div>
-        <ul class="exp-bullets">
-          <li>Designed and scripted complex multi-phase boss fights and AI logic in Tomb Raider: Legacy of Atlantis using C++ and Blueprints</li>
-          <li>Developed high-fidelity prototypes for combat, movement, and weapon systems across AAA unannounced titles</li>
-          <li>Debugged and optimized gameplay systems for target performance, authoring reusable TDDs for studio-wide adoption</li>
-        </ul>
-        <div class="exp-project">Projects: <em>Tomb Raider: Legacy of Atlantis</em>, Unannounced AAA Title · UE5, C++, Blueprints, GAS, Perforce</div>
-        <a href="https://www.youtube.com/watch?v=n6JxVxSHjqE" target="_blank" rel="noopener noreferrer" class="exp-video">
-          <img src="https://img.youtube.com/vi/n6JxVxSHjqE/maxresdefault.jpg" alt="Tomb Raider: Legacy of Atlantis">
-          <div class="exp-video-play"><svg viewBox="0 0 68 48" xmlns="http://www.w3.org/2000/svg"><path d="M66.5 7.7c-.8-2.9-3-5.2-5.9-6C55.8 0 34 0 34 0S12.2 0 7.4 1.7c-2.9.8-5.1 3.1-5.9 6C0 12.5 0 24 0 24s0 11.5 1.5 16.3c.8 2.9 3 5.2 5.9 6C12.2 48 34 48 34 48s21.8 0 26.6-1.7c2.9-.8 5.1-3.1 5.9-6C68 35.5 68 24 68 24s0-11.5-1.5-16.3z" fill="rgba(0,0,0,0.6)"/><path d="M27 34l18-10-18-10v20z" fill="white"/></svg></div>
-          <div class="exp-video-label">Tomb Raider: Legacy of Atlantis</div>
-        </a>
-      </div>
-    </div>
-
-    <div class="exp-item reveal">
-      <div class="exp-dot"></div>
-      <div class="exp-date">December 2023 — December 2024 · 1 yr 1 mo</div>
-      <div class="exp-company"><a href="https://daloar.com" target="_blank" rel="noopener noreferrer">DALOAR Studios</a></div>
-      <div class="exp-location">Valladolid, Spain</div>
-      <div class="exp-role-block" style="margin-bottom:0;">
-        <div class="exp-role-title">Technical Designer (UE5)</div>
-        <ul class="exp-bullets">
-          <li>Designed and integrated a production-ready Motion Matching system and universal, context-aware parkour (climb, mantle, vault)</li>
-          <li>Implemented enhanced abilities using the Gameplay Ability System (GAS) with full network replication</li>
-          <li>Provided technical design support and GAS expertise for The Occultist</li>
-        </ul>
-        <div class="exp-project">Projects: Unannounced AAA Title, <em>The Occultist</em> · UE5, C++, GAS, Motion Matching</div>
-        <a href="https://www.youtube.com/watch?v=cvD76zgljNY" target="_blank" rel="noopener noreferrer" class="exp-video">
-          <img src="https://img.youtube.com/vi/cvD76zgljNY/maxresdefault.jpg" alt="The Occultist">
-          <div class="exp-video-play"><svg viewBox="0 0 68 48" xmlns="http://www.w3.org/2000/svg"><path d="M66.5 7.7c-.8-2.9-3-5.2-5.9-6C55.8 0 34 0 34 0S12.2 0 7.4 1.7c-2.9.8-5.1 3.1-5.9 6C0 12.5 0 24 0 24s0 11.5 1.5 16.3c.8 2.9 3 5.2 5.9 6C12.2 48 34 48 34 48s21.8 0 26.6-1.7c2.9-.8 5.1-3.1 5.9-6C68 35.5 68 24 68 24s0-11.5-1.5-16.3z" fill="rgba(0,0,0,0.6)"/><path d="M27 34l18-10-18-10v20z" fill="white"/></svg></div>
-          <div class="exp-video-label">The Occultist</div>
-        </a>
-      </div>
-    </div>
-
-    <div class="exp-item reveal">
-      <div class="exp-dot"></div>
-      <div class="exp-date">November 2022 — June 2023 · 8 months</div>
-      <div class="exp-company"><a href="https://gamespain.es/listing/orenji-games-2/" target="_blank" rel="noopener noreferrer">Orengi Games</a></div>
-      <div class="exp-location">Spain — Remote</div>
-      <div class="exp-role-block" style="margin-bottom:0;">
-        <div class="exp-role-title">Technical Designer (Unreal Engine)</div>
-        <ul class="exp-bullets">
-          <li>Developed Blueprint/C++ interaction systems, state-based AI, level scripting, and editor utilities to streamline designer workflows</li>
-          <li>Implemented core combat mechanics, progression systems, and UI integration for Tears of Elara</li>
-        </ul>
-        <div class="exp-project">Project: <em>Tears of Elara</em> · UE5, Blueprints, C++</div>
-        <a href="https://www.youtube.com/watch?v=A-7O4F_XoZs" target="_blank" rel="noopener noreferrer" class="exp-video">
-          <img src="https://img.youtube.com/vi/A-7O4F_XoZs/maxresdefault.jpg" alt="Tears of Elara">
-          <div class="exp-video-play"><svg viewBox="0 0 68 48" xmlns="http://www.w3.org/2000/svg"><path d="M66.5 7.7c-.8-2.9-3-5.2-5.9-6C55.8 0 34 0 34 0S12.2 0 7.4 1.7c-2.9.8-5.1 3.1-5.9 6C0 12.5 0 24 0 24s0 11.5 1.5 16.3c.8 2.9 3 5.2 5.9 6C12.2 48 34 48 34 48s21.8 0 26.6-1.7c2.9-.8 5.1-3.1 5.9-6C68 35.5 68 24 68 24s0-11.5-1.5-16.3z" fill="rgba(0,0,0,0.6)"/><path d="M27 34l18-10-18-10v20z" fill="white"/></svg></div>
-          <div class="exp-video-label">Tears of Elara</div>
-        </a>
-      </div>
-    </div>
-
-    <div class="exp-item reveal">
-      <div class="exp-dot"></div>
-      <div class="exp-date">January 2022 — March 2023 · 1 yr 3 mo</div>
-      <div class="exp-company"><a href="https://hechicer-ia.com" target="_blank" rel="noopener noreferrer">HechicerIA</a></div>
-      <div class="exp-role-block" style="margin-bottom:0;">
-        <div class="exp-role-title">Unreal Engine Developer</div>
-        <ul class="exp-bullets">
-          <li>Led the technical migration of Current Anima from Unity to UE5, establishing new production pipelines, coding standards, and Perforce workflows</li>
-          <li>Trained and mentored the development team on Blueprint/C++ best practices and plugin integration</li>
-        </ul>
-        <div class="exp-project">Project: <em>Current Anima</em> · UE5, Unity, C++, Blueprints</div>
-        <a href="https://www.youtube.com/watch?v=kGrSYJymiM4" target="_blank" rel="noopener noreferrer" class="exp-video">
-          <img src="https://img.youtube.com/vi/kGrSYJymiM4/maxresdefault.jpg" alt="Current Anima Trailer">
-          <div class="exp-video-play"><svg viewBox="0 0 68 48" xmlns="http://www.w3.org/2000/svg"><path d="M66.5 7.7c-.8-2.9-3-5.2-5.9-6C55.8 0 34 0 34 0S12.2 0 7.4 1.7c-2.9.8-5.1 3.1-5.9 6C0 12.5 0 24 0 24s0 11.5 1.5 16.3c.8 2.9 3 5.2 5.9 6C12.2 48 34 48 34 48s21.8 0 26.6-1.7c2.9-.8 5.1-3.1 5.9-6C68 35.5 68 24 68 24s0-11.5-1.5-16.3z" fill="rgba(0,0,0,0.6)"/><path d="M27 34l18-10-18-10v20z" fill="white"/></svg></div>
-          <div class="exp-video-label">Current Anima — Trailer</div>
-        </a>
-      </div>
-    </div>
-
-    <div class="exp-item reveal">
-      <div class="exp-dot"></div>
-      <div class="exp-date">2019</div>
-      <div class="exp-company">Early Background</div>
-      <div class="bg-block">
-        <div class="bg-block-label">Before games — software &amp; web development</div>
-        <div class="bg-row">
-          <div class="bg-row-left"><b>Everis</b><span>Software Developer — backend development, testing and incident resolution using Java, SQL and XML</span></div>
-          <div class="bg-row-right">Oct 2019 – Jun 2020</div>
-        </div>
-        <div class="bg-row">
-          <div class="bg-row-left"><b>Verkia</b><span>Web Developer — full-stack web application design, development and testing</span></div>
-          <div class="bg-row-right">Mar 2019 – Jun 2019</div>
-        </div>
-      </div>
-    </div>
-
-  </div>
   </div>
 </section>
 
-<!-- SKILLS -->
-<section id="skills">
-  <div class="container">
-  <div class="section-label">Skills</div>
-  <h2 class="section-title">Toolset &amp; <em>Expertise</em></h2>
-  <div class="skills-grid">
-
-    <div class="skill-card reveal">
-      <div class="skill-card-num">I</div>
-      <div class="skill-card-title">Engines &amp; Programming</div>
-      <div class="skill-tags">
-        <span class="skill-tag">Unreal Engine 4/5</span>
-        <span class="skill-tag">Unity</span>
-        <span class="skill-tag">C++</span>
-        <span class="skill-tag">C#</span>
-        <span class="skill-tag">Blueprints</span>
-        <span class="skill-tag">Python</span>
-        <span class="skill-tag">Java</span>
-        <span class="skill-tag">SQL</span>
-      </div>
+<section id="games">
+  <div class="wrap">
+    <h2>Small games you can play</h2>
+    <div class="games">
+      <a class="game" href="https://urielcruzmar.itch.io/crypt-raider" target="_blank" rel="noopener noreferrer"><img src="images/web/CryptRaider.webp" alt="" loading="lazy"><div><b>Crypt Raider</b><span>Puzzles in a crypt</span></div></a>
+      <a class="game" href="https://urielcruzmar.itch.io/obstacleassault" target="_blank" rel="noopener noreferrer"><img src="images/web/ObstacleAssault.webp" alt="" loading="lazy"><div><b>Obstacle Assault</b><span>Pirate platformer</span></div></a>
+      <a class="game" href="https://urielcruzmar.itch.io/marsmarine" target="_blank" rel="noopener noreferrer"><img src="images/web/MarsMarine.webp" alt="" loading="lazy"><div><b>Mars Marine</b><span>Wave defence on Mars</span></div></a>
     </div>
-
-    <div class="skill-card reveal" style="transition-delay:0.05s;">
-      <div class="skill-card-num">II</div>
-      <div class="skill-card-title">Key Technologies</div>
-      <div class="skill-tags">
-        <span class="skill-tag">GAS</span>
-        <span class="skill-tag">Motion Matching</span>
-        <span class="skill-tag">AI Behavior Trees</span>
-        <span class="skill-tag">Physics Simulation</span>
-        <span class="skill-tag">Networking / Replication</span>
-      </div>
-    </div>
-
-    <div class="skill-card reveal" style="transition-delay:0.1s;">
-      <div class="skill-card-num">III</div>
-      <div class="skill-card-title">Design</div>
-      <div class="skill-tags">
-        <span class="skill-tag">Feature Ownership</span>
-        <span class="skill-tag">Combat Design</span>
-        <span class="skill-tag">Boss Design</span>
-        <span class="skill-tag">Level Design</span>
-        <span class="skill-tag">Modular Systems</span>
-        <span class="skill-tag">TDD Authoring</span>
-      </div>
-    </div>
-
-    <div class="skill-card reveal" style="transition-delay:0.05s;">
-      <div class="skill-card-num">IV</div>
-      <div class="skill-card-title">Tools &amp; Pipeline</div>
-      <div class="skill-tags">
-        <span class="skill-tag">Perforce</span>
-        <span class="skill-tag">Git</span>
-        <span class="skill-tag">Jira</span>
-        <span class="skill-tag">RenderDoc</span>
-        <span class="skill-tag">Profiling Tools</span>
-      </div>
-    </div>
-
-    <div class="skill-card reveal" style="transition-delay:0.1s;">
-      <div class="skill-card-num">V</div>
-      <div class="skill-card-title">Leadership</div>
-      <div class="skill-tags">
-        <span class="skill-tag">Engine Migration Leadership</span>
-        <span class="skill-tag">Team Mentoring</span>
-        <span class="skill-tag">Cross-Discipline Alignment</span>
-      </div>
-    </div>
-
-    <div class="skill-card reveal" style="transition-delay:0.15s;">
-      <div class="skill-card-num">VI</div>
-      <div class="skill-card-title">Also</div>
-      <div class="skill-tags">
-        <span class="skill-tag">Technical Reviewer (Book)</span>
-        <span class="skill-tag">Ethical Hacking (2016–2022)</span>
-      </div>
-    </div>
-
-  </div>
   </div>
 </section>
 
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="container">
-  <h2 class="section-title">Selected <em>Work</em></h2>
-  <div class="section-label">Plugins</div>
-  <div class="plugin-card reveal">
-    <div class="plugin-card-img">
-      <a href="https://www.fab.com/listings/bdd629ed-c035-4c87-bef2-46e13150bf66" target="_blank" rel="noopener noreferrer">
-        <img src="images/portfolio/EnvironmentScanner.png" alt="KD: Traversal Sense plugin debug visualization" width="900" height="506" loading="lazy">
-      </a>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Hiring, or building something?</h2>
+    <p>I'm open to new roles, contract work and collaborations.</p>
+    <a class="mail" href="mailto:urielcruz@proton.me">urielcruz@proton.me</a>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/urielcruz/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/urielcruzmar" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://urielcruzmar.itch.io/" target="_blank" rel="noopener noreferrer">itch.io</a>
+      <a href="https://www.fab.com/sellers/YosY" target="_blank" rel="noopener noreferrer">Fab</a>
     </div>
-    <div class="plugin-card-body">
-      <div class="plugin-status">v2.1 · Live on Fab</div>
-      <div class="plugin-engine">UE 5.7 – 5.8 · Windows · C++ Plugin</div>
-      <div class="plugin-name">KD: Traversal Sense</div>
-      <p class="plugin-tagline">A lightweight, pure environment detection plugin that gives a character's movement system full spatial awareness. One call returns measured ledges, overhangs, walls, drops and gaps. Sensing only: no movement logic, no animation code, no dependencies.</p>
-      <ul class="plugin-features">
-        <li>Ledge height, depth and landing floor, plus low overhangs to slide under, walls to run along or jump off, drops and gaps</li>
-        <li>Parkour queries added in 2.1: wall face, drop edge, gap, ground slope, ledge at a given position and ledge extent for shimmy</li>
-        <li>Horizontal normals and top-surface snapping, ready to feed Motion Warping, Motion Matching, GAS or custom movement</li>
-        <li>Works with any pawn, handles moving platforms, and stays cheap: around 30 traces for a typical vault scan</li>
-        <li>Shared Scan Profile Data Assets, debug drawing, C++ source and documentation included</li>
-      </ul>
-      <div class="plugin-footer">
-        <div class="plugin-tags"><span class="tech-tag">C++</span><span class="tech-tag">Blueprints</span><span class="tech-tag">Fab</span></div>
-        <a href="https://www.fab.com/listings/bdd629ed-c035-4c87-bef2-46e13150bf66" target="_blank" rel="noopener noreferrer" class="plugin-link">↗ View on Fab</a>
-      </div>
-    </div>
-  </div>
-
-  <div style="margin-top:56px;">
-  <div class="section-label">Projects</div>
-  <div class="projects-grid">
-
-    <a href="https://www.amazon.es/dp/1837639760" target="_blank" rel="noopener noreferrer" class="project-card reveal">
-      <div class="project-card-img"><img src="images/portfolio/AVUE5Review.jpg" alt="Architectural Visualization in UE5" width="600" height="338" loading="lazy"></div>
-      <div class="project-card-body">
-        <div class="project-cat">Technical Review · Book</div>
-        <div class="project-name">Architectural Viz in UE5 <span class="arrow">↗</span></div>
-        <p class="project-desc">Technical reviewer for this published book on architectural visualization workflows in Unreal Engine 5.</p>
-        <div class="project-tech"><span class="tech-tag">UE5</span><span class="tech-tag">ArchViz</span><span class="tech-tag">Published</span></div>
-      </div>
-    </a>
-
-    <a href="https://urielcruzmar.itch.io/crypt-raider" target="_blank" rel="noopener noreferrer" class="project-card reveal" style="transition-delay:0.05s;">
-      <div class="project-card-img"><img src="images/portfolio/CryptRaider.png" alt="Crypt Raider" width="600" height="338" loading="lazy"></div>
-      <div class="project-card-body">
-        <div class="project-cat">Mini Game · UE5</div>
-        <div class="project-name">Crypt Raider <span class="arrow">↗</span></div>
-        <p class="project-desc">Explore and uncover the secrets of a hidden crypt. Solve puzzles in a mysterious setting and unlock new chambers.</p>
-        <div class="project-tech"><span class="tech-tag">UE5</span><span class="tech-tag">C++</span></div>
-      </div>
-    </a>
-
-    <a href="https://urielcruzmar.itch.io/obstacleassault" target="_blank" rel="noopener noreferrer" class="project-card reveal">
-      <div class="project-card-img"><img src="images/portfolio/ObstacleAssault.png" alt="Obstacle Assault" width="600" height="338" loading="lazy"></div>
-      <div class="project-card-body">
-        <div class="project-cat">Mini Game · UE5</div>
-        <div class="project-name">Obstacle Assault <span class="arrow">↗</span></div>
-        <p class="project-desc">3D low-poly pirate platformer. Navigate treacherous obstacles to collect treasure maps and reach the captain.</p>
-        <div class="project-tech"><span class="tech-tag">UE5</span><span class="tech-tag">C++</span></div>
-      </div>
-    </a>
-
-    <a href="https://urielcruzmar.itch.io/marsmarine" target="_blank" rel="noopener noreferrer" class="project-card reveal" style="transition-delay:0.05s;">
-      <div class="project-card-img"><img src="images/portfolio/MarsMarine.png" alt="Mars Marine" width="600" height="338" loading="lazy"></div>
-      <div class="project-card-body">
-        <div class="project-cat">Mini Game · UE5</div>
-        <div class="project-name">Mars Marine <span class="arrow">↗</span></div>
-        <p class="project-desc">Defend ancient ruins on a fantasy Mars from waves of alien invaders. Survive using strategic positioning and healing pick-ups.</p>
-        <div class="project-tech"><span class="tech-tag">UE5</span><span class="tech-tag">Blueprints</span></div>
-      </div>
-    </a>
-
-  </div>
-  </div>
   </div>
 </section>
+</main>
 
-<!-- CREDENTIALS -->
-<section id="credentials">
-  <div class="container">
-  <div class="section-label">Credentials</div>
-  <h2 class="section-title">Certifications &amp; <em>Honors</em></h2>
-  <div class="cred-grid">
-    <div class="reveal">
-      <div class="about-focus-label" style="margin-bottom:14px;">Certifications</div>
-      <div class="cred-list">
-        <div class="cred-row"><span class="cred-row-mark">—</span><span class="cred-row-text">Unreal Engine Blueprint Game Developer, Online Course</span></div>
-        <div class="cred-row"><span class="cred-row-mark">—</span><span class="cred-row-text">Unreal 5.0 C++ Developer: Learn C++ and Make Video Games</span></div>
-        <div class="cred-row"><span class="cred-row-mark">—</span><span class="cred-row-text">Unreal Environment Design</span></div>
-        <div class="cred-row"><span class="cred-row-mark">—</span><span class="cred-row-text">C++ Fundamentals: Game Programming for Beginners</span></div>
-        <div class="cred-row"><span class="cred-row-mark">—</span><span class="cred-row-text">Certificado de Superación del Nivel Básico en Francés (A2)</span></div>
-      </div>
-    </div>
-    <div class="reveal" style="transition-delay:0.1s;">
-      <div class="about-focus-label" style="margin-bottom:14px;">Honors &amp; Awards</div>
-      <div class="cred-list">
-        <div class="cred-row"><span class="cred-row-mark">—</span><span class="cred-row-text">5th Place, CyberOlympics 2017</span></div>
-        <div class="cred-row"><span class="cred-row-mark">—</span><span class="cred-row-text">Honor Diploma for Academic Merits</span></div>
-      </div>
-
-      <div class="about-focus-label" style="margin:32px 0 14px;">Education</div>
-      <div class="cred-list">
-        <div class="cred-row"><span class="cred-row-mark">—</span><span class="cred-row-text"><b>Tokio School</b> — Master in Video Game Programming with Unreal (2020–2022)</span></div>
-        <div class="cred-row"><span class="cred-row-mark">—</span><span class="cred-row-text"><b>Tokio School</b> — Advanced Course in Video Game Design (2020–2022)</span></div>
-        <div class="cred-row"><span class="cred-row-mark">—</span><span class="cred-row-text"><b>IES Poeta Paco Mollà</b> — Sr. Technician, Multiplatform App Development (2017–2019)</span></div>
-        <div class="cred-row"><span class="cred-row-mark">—</span><span class="cred-row-text"><b>Industrial Organization School</b> — Java FullStack &amp; Angular Course (2019)</span></div>
-      </div>
-    </div>
-  </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="container">
-  <h2 class="contact-title reveal">Let's build something great.</h2>
-  <p class="about-text reveal" style="margin-bottom:28px;">Open to collaborations, contract work, and offers.</p>
-  <div class="contact-links reveal" style="transition-delay:0.1s;">
-    <a href="https://www.linkedin.com/in/urielcruz/" target="_blank" rel="noopener noreferrer" class="contact-link">↗ LinkedIn</a>
-    <a href="https://github.com/urielcruzmar" target="_blank" rel="noopener noreferrer" class="contact-link">↗ GitHub</a>
-    <a href="https://urielcruzmar.itch.io/" target="_blank" rel="noopener noreferrer" class="contact-link">↗ itch.io</a>
-    <a href="https://www.fab.com/sellers/YosY" target="_blank" rel="noopener noreferrer" class="contact-link">↗ Fab</a>
-  </div>
-  <a href="mailto:urielcruz@proton.me" class="btn-primary reveal" style="transition-delay:0.15s; display:inline-flex;">Say Hello →</a>
-  </div>
-</section>
-
-<footer>
-  <div class="container" style="display:flex; justify-content:space-between; align-items:center;">
-    <div class="footer-copy">© <span id="footer-year">2026</span> Uriel Cruz — Technical Designer, UE5</div>
-    <div class="footer-copy">Spain</div>
-  </div>
-</footer>
-
-<script>
-  document.getElementById('footer-year').textContent = new Date().getFullYear();
-
-  const hamburger = document.getElementById('hamburger');
-  const mobileNav = document.getElementById('mobileNav');
-  function openMenu(){
-    hamburger.classList.add('open'); mobileNav.classList.add('open');
-    mobileNav.style.display = 'flex'; document.body.style.overflow = 'hidden';
-    hamburger.setAttribute('aria-expanded','true');
-  }
-  function closeMenu(){
-    hamburger.classList.remove('open'); mobileNav.classList.remove('open');
-    document.body.style.overflow = ''; hamburger.setAttribute('aria-expanded','false');
-    setTimeout(()=>{ if(!mobileNav.classList.contains('open')) mobileNav.style.display=''; },250);
-  }
-  hamburger.addEventListener('click', ()=> hamburger.classList.contains('open') ? closeMenu() : openMenu());
-  document.querySelectorAll('.mobile-nav-link').forEach(l=>l.addEventListener('click',closeMenu));
-  document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeMenu(); });
-
-  const reveals = document.querySelectorAll('.reveal');
-  document.body.classList.add('js-ready');
-  const revealObserver = new IntersectionObserver(entries=>{
-    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); revealObserver.unobserve(e.target); } });
-  }, { threshold:0.05, rootMargin:'0px 0px -40px 0px' });
-  reveals.forEach(r=>revealObserver.observe(r));
-
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.nav-links a');
-  const navObserver = new IntersectionObserver(entries=>{
-    entries.forEach(entry=>{
-      if(entry.isIntersecting){
-        navLinks.forEach(a=>a.classList.remove('active'));
-        const active = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
-        if(active) active.classList.add('active');
-      }
-    });
-  }, { threshold:0.35 });
-  sections.forEach(s=>navObserver.observe(s));
-</script>
+<footer><div class="wrap">© 2026 Uriel Cruz</div></footer>
 </body>
 </html>
