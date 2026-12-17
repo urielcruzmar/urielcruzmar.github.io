@@ -60,6 +60,7 @@
   .tile.big{ grid-column:1 / -1; }
   .tile img{ width:100%; height:100%; object-fit:cover; transition:transform .35s; }
   .tile:hover img{ transform:scale(1.03); }
+  .tile.multi{ display:grid; grid-template-columns:repeat(3,1fr); gap:2px; } .tile.multi img{ min-width:0; }
   .tile span{ position:absolute; left:10px; bottom:10px; max-width:calc(100% - 20px); background:var(--paper); color:var(--ink); border-radius:4px; padding:4px 10px; font-size:14px; font-weight:700; line-height:1.35; }
   @media (prefers-reduced-motion:no-preference){
     .hero .wrap > *{ animation:enter .6s cubic-bezier(.2,.7,.2,1) both; }
@@ -104,12 +105,20 @@
   .pair{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
   .pair img{ width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:var(--r); }
   .soon{ display:inline-block; background:var(--kd); color:var(--ink); border-radius:4px; padding:3px 10px; font-size:14px; font-weight:700; margin-bottom:12px; }
+  .soon.live{ background:transparent; color:var(--kd); border:1px solid var(--kd); padding:2px 9px; }
   .plugins h3{ font-size:clamp(24px,2.6vw,30px); margin-bottom:12px; }
   .plugins p, .plugins li{ color:#c9c5bc; }
   .plugins ul{ list-style:none; margin-top:20px; }
   .plugins li{ padding:11px 0; border-top:1px solid #3a3833; font-size:16px; }
   .plugins .btn.solid{ background:var(--kd); border-color:var(--kd); color:var(--ink); }
   .plugins .btn.solid:hover{ background:#e89f00; border-color:#e89f00; }
+  .pgrid{ display:grid; grid-template-columns:repeat(3,1fr); gap:48px 32px; margin-top:8px; }
+  .pgrid .split{ display:block; margin:0; padding:0; border:0; }
+  .pgrid .split>div:first-child{ margin-bottom:20px; }
+  .pgrid .pair{ gap:8px; margin-top:8px; }
+  .pgrid li{ padding:9px 0; font-size:15px; }
+  .pgrid ul{ margin-top:14px; }
+  .pgrid .plinks{ margin-top:14px; }
   .plinks{ display:flex; flex-wrap:wrap; align-items:center; gap:12px 22px; margin-top:20px; }
   .plinks a:not(.btn){ font-weight:700; min-height:44px; display:inline-flex; align-items:center; }
 
@@ -137,6 +146,7 @@
     .hero .wrap, .split{ grid-template-columns:1fr; }
     .main .detail{ grid-template-columns:1fr; gap:18px; }
     .trailer, .illus{ max-width:480px; }
+    .pgrid{ grid-template-columns:1fr; max-width:640px; }
     .games{ grid-template-columns:1fr; }
   }
   @media (max-width:640px){
@@ -183,7 +193,7 @@
     <div class="mosaic">
       <a class="tile big" href="#grip"><img src="https://img.youtube.com/vi/n6JxVxSHjqE/maxres1.jpg" alt="Tomb Raider: Legacy of Atlantis"><span>Tomb Raider: Legacy of Atlantis, at GRIP</span></a>
       <a class="tile" href="#grip"><img src="images/web/fps.webp" alt="Concept image of a first-person shooter"><span>Unannounced FPS</span></a>
-      <a class="tile" href="#plugins"><img src="images/web/loco-09_Climb.jpg" alt="KD: Locomotion and Parkour"><span>My parkour plugin</span></a>
+      <a class="tile multi" href="#plugins"><img src="images/web/loco-09_Climb.jpg" alt="KD: Locomotion and Parkour" style="object-position:72% 50%"><img src="images/web/sense-17_DebugDrawing.jpg" alt="KD: Traversal Sense" style="object-position:62% 50%"><img src="images/web/lens-vhs.jpg" alt="KD: Camera Lens" style="object-position:50% 50%"><span>My Unreal plugins</span></a>
     </div>
   </div>
 </section>
@@ -292,6 +302,8 @@
   <div class="wrap">
     <h2>Unreal plugins I make</h2>
 
+    <div class="pgrid">
+
     <div class="split">
       <div>
         <a class="shot" href="https://github.com/urielcruzmar/kd-locomotion" target="_blank" rel="noopener noreferrer"><img src="images/web/loco-09_Climb.jpg" alt="A mannequin climbing a tall block" loading="lazy"></a>
@@ -322,6 +334,7 @@
         </div>
       </div>
       <div>
+        <span class="soon live">On Fab</span>
         <h3>KD: Traversal Sense</h3>
         <p>The sensing layer on its own: one call returns ledges, overhangs, walls, drops and gaps.</p>
         <ul>
@@ -331,6 +344,28 @@
         </ul>
         <p class="plinks"><a class="btn solid" href="https://www.fab.com/listings/bdd629ed-c035-4c87-bef2-46e13150bf66" target="_blank" rel="noopener noreferrer">Get it on Fab</a><a href="https://urielcruzmar.github.io/kd-traversal-sense/" target="_blank" rel="noopener noreferrer">Manual</a><a href="https://github.com/urielcruzmar/kd-traversal-sense" target="_blank" rel="noopener noreferrer">GitHub</a></p>
       </div>
+    </div>
+
+    <div class="split second">
+      <div>
+        <a class="shot" href="https://github.com/urielcruzmar/kd-camera-lens" target="_blank" rel="noopener noreferrer"><img src="images/web/lens-vhs.jpg" alt="A test scene with a VHS look: tracking noise, play icon and a 1998 timestamp" loading="lazy"></a>
+        <div class="pair">
+          <img src="images/web/lens-security.jpg" alt="The same scene as a green, grainy security camera" loading="lazy">
+          <img src="images/web/lens-found.jpg" alt="The same scene as found footage, with REC and a timecode" loading="lazy">
+        </div>
+      </div>
+      <div>
+        <span class="soon">Coming to Fab</span>
+        <h3>KD: Camera Lens</h3>
+        <p>Makes the picture look as if a real camera took it: bodycam, found footage, VHS, CCTV, analog film.</p>
+        <ul>
+          <li>Each flaw is an effect, stacked in a preset</li>
+          <li>Fifteen ready presets, blended by a volume or from Blueprint and C++</li>
+          <li>Version 1.0, UE 5.7 to 5.9, Windows</li>
+        </ul>
+        <p class="plinks"><a class="btn solid" href="https://urielcruzmar.github.io/kd-camera-lens/" target="_blank" rel="noopener noreferrer">Read the manual</a><a href="https://github.com/urielcruzmar/kd-camera-lens" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+      </div>
+    </div>
     </div>
   </div>
 </section>
