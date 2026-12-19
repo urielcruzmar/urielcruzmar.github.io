@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Uriel Cruz — Portfolio Editor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Uriel Cruz's portfolio as a game engine editor: outliner, details, blueprint graph, console commands and a playable Traversal Sense demo.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231a1a1a'/><path d='M8 9h16v3H11v4h11v3H11v4h13v3H8z' fill='%230b7bd8'/></svg>">
+<link rel="stylesheet" href="editor.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- menu bar -->
+  <div class="menubar" id="menubar">
+    <div class="app-title"><span class="logo">▣</span> Portfolio Editor</div>
+    <div class="menu" data-menu="file">File
+      <div class="dropdown">
+        <button data-act="portfolio">Open normal portfolio</button>
+        <button data-act="game">Open the town game</button>
+        <hr>
+        <button data-act="email">Copy email address</button>
+      </div>
+    </div>
+    <div class="menu" data-menu="edit">Edit
+      <div class="dropdown">
+        <button data-act="deselect">Deselect all <kbd>Esc</kbd></button>
+        <button data-act="focus">Focus selected <kbd>F</kbd></button>
+      </div>
+    </div>
+    <div class="menu" data-menu="window">Window
+      <div class="dropdown">
+        <button data-act="tab-viewport">Level viewport</button>
+        <button data-act="tab-blueprint">Blueprint: Career</button>
+        <button data-act="tab-document">Document</button>
+        <hr>
+        <button data-act="log">Output log</button>
+        <button data-act="content">Content browser</button>
+      </div>
+    </div>
+    <div class="menu" data-menu="help">Help
+      <div class="dropdown">
+        <button data-act="help">Console commands</button>
+        <button data-act="shortcuts">Keyboard shortcuts</button>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <div class="proj">UrielCruz · <span id="level-name">PersistentLevel</span></div>
+  </div>
+
+  <!-- toolbar -->
+  <div class="toolbar">
+    <div class="tgroup">
+      <button class="tbtn gz active" data-gizmo="select" title="Select (Q)">⌖</button>
+      <button class="tbtn gz" data-gizmo="move" title="Translate (W)">✥</button>
+      <button class="tbtn gz" data-gizmo="rotate" title="Rotate (E)">⟳</button>
+      <button class="tbtn gz" data-gizmo="scale" title="Scale (R)">⤢</button>
+    </div>
+    <div class="tgroup">
+      <button class="tbtn play" id="btn-play" title="Play (Alt+P)">▶ Play</button>
+      <button class="tbtn" id="btn-stop" title="Stop (Esc)" disabled>■ Stop</button>
+    </div>
+    <div class="tgroup">
+      <label class="sel">View
+        <select id="sel-viewmode">
+          <option value="lit">Lit</option><option value="unlit">Unlit</option>
+          <option value="wireframe">Wireframe</option><option value="collision">Collision</option>
+        </select>
+      </label>
+      <label class="chk"><input type="checkbox" id="chk-debug"> Show Traversal Debug</label>
+      <label class="chk"><input type="checkbox" id="chk-fps"> Stat FPS</label>
+    </div>
+    <div class="spacer"></div>
+    <div class="tgroup hint">Press <kbd>~</kbd> for the console</div>
+  </div>
+
+  <!-- main -->
+  <div class="main">
+    <aside class="panel outliner">
+      <div class="panel-head"><span>World Outliner</span></div>
+      <div class="search"><input id="outliner-search" placeholder="Search…" spellcheck="false"></div>
+      <div id="tree" class="tree" role="tree"></div>
+      <div class="panel-foot" id="outliner-count">0 actors</div>
+    </aside>
+
+    <section class="center">
+      <div class="tabs" id="center-tabs">
+        <button class="tab active" data-tab="viewport">Level Viewport</button>
+        <button class="tab" data-tab="blueprint">BP_Career <span class="dot"></span></button>
+        <button class="tab" data-tab="document">Document</button>
+      </div>
+      <div class="stage">
+        <div class="tabpane active" id="pane-viewport">
+          <canvas id="vp"></canvas>
+          <div class="vp-chips" id="vp-chips">
+            <span class="chip">Perspective</span><span class="chip" id="chip-view">Lit</span><span class="chip">Show</span>
+          </div>
+          <div class="vp-help" id="vp-help">Drag to orbit · Right-drag to pan · Wheel to zoom · Click an actor · <b>F</b> focus</div>
+        </div>
+        <div class="tabpane" id="pane-blueprint">
+          <div class="bp-wrap" id="bp-wrap"><div class="bp-world" id="bp-world"></div></div>
+          <div class="vp-chips"><span class="chip">Event Graph</span><span class="chip">Drag to pan · Wheel to zoom</span></div>
+        </div>
+        <div class="tabpane" id="pane-document"><div class="doc" id="doc"></div></div>
+      </div>
+    </section>
+
+    <aside class="panel details">
+      <div class="panel-head"><span>Details</span></div>
+      <div id="details" class="details-body"></div>
+    </aside>
+  </div>
+
+  <!-- bottom drawer -->
+  <div class="bottom" id="bottom">
+    <div class="tabs small" id="bottom-tabs">
+      <button class="tab active" data-btab="content">Content Browser</button>
+      <button class="tab" data-btab="log">Output Log</button>
+      <div class="spacer"></div>
+      <button class="tab clear" id="log-clear" title="Clear log">Clear</button>
+    </div>
+    <div class="bpane active" id="bpane-content"><div id="content" class="content"></div></div>
+    <div class="bpane" id="bpane-log"><div id="log" class="log"></div></div>
+  </div>
+
+  <!-- status bar with the command line -->
+  <div class="statusbar">
+    <button class="drawer-btn" id="drawer-btn" title="Toggle drawer">▤ Content Drawer</button>
+    <label class="cmd"><span class="cmd-label">Cmd ▾</span>
+      <input id="cmd" placeholder="Enter console command (try: help)" autocomplete="off" spellcheck="false">
+    </label>
+    <div class="status-msg" id="status-msg">Ready</div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toasts"></div>
+<script src="pie.js"></script>
+<script src="editor.js"></script>
+</body>
+</html>
