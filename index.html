@@ -4,169 +4,27 @@
 <meta charset="utf-8">
 <title>Uriel Cruz, Technical Designer for Unreal Engine 5</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Technical Designer for Unreal Engine 5: FPS characters and weapons, traversal and boss fights. Most recently at GRIP Studios.">
+<meta name="description" content="Technical Designer for Unreal Engine 5: FPS characters and weapons, traversal and boss fights. Most recently at GRIP Studios. Maker of the Kinetic Dynamics plugins.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Uriel Cruz, Technical Designer for Unreal Engine 5">
 <meta property="og:description" content="Combat, traversal and boss fights. Open to new roles and contract work.">
 <meta property="og:image" content="https://urielcruz.dev/images/web/share.jpg">
 <meta property="og:url" content="https://urielcruz.dev">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#161513">
+<meta name="theme-color" content="#0B0D10">
 <link rel="icon" type="image/svg+xml" href="images/web/uc-mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;900&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --paper:#f3f1ec; --sheet:#fbfaf7; --ink:#161513; --soft:#57534c; --rule:#d9d4ca;
-    --accent:#b8421a; --accent-dark:#973413; --kd:#ffb000;
-    --wrap:1180px; --pad:clamp(20px,4vw,40px); --r:6px;
-  }
-  *{ box-sizing:border-box; margin:0; padding:0; }
-  html{ scroll-behavior:smooth; scroll-padding-top:72px; }
-  body{ background:var(--paper); color:var(--ink); font:400 17px/1.6 'Schibsted Grotesk',system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
-  img{ display:block; max-width:100%; }
-  a{ color:inherit; text-underline-offset:3px; }
-  a:focus-visible{ outline:3px solid var(--accent); outline-offset:3px; }
-  .wrap{ max-width:calc(var(--wrap) + 2 * var(--pad)); margin:0 auto; padding:0 var(--pad); }
-  .skip{ position:absolute; left:-999px; } .skip:focus{ left:12px; top:12px; z-index:20; background:var(--sheet); padding:10px 14px; }
-
-  h1,h2,h3{ line-height:1.08; letter-spacing:-.02em; text-wrap:balance; }
-  h1{ font-size:clamp(42px,5vw,64px); font-weight:900; }
-  h2{ font-size:clamp(26px,3vw,34px); font-weight:900; margin-bottom:28px; }
-  h3{ font-size:24px; font-weight:700; }
-
-  header{ position:sticky; top:0; z-index:10; background:var(--paper); border-bottom:1px solid var(--rule); }
-  .bar{ display:flex; align-items:center; justify-content:space-between; gap:20px; height:68px; }
-  .brand{ display:flex; align-items:center; gap:12px; font-weight:700; text-decoration:none; }
-  .brand img{ width:34px; height:auto; }
-  nav{ display:flex; gap:28px; }
-  nav a{ text-decoration:none; font-size:15px; padding:10px 0; background:linear-gradient(currentColor,currentColor) left calc(100% - 6px)/0 2px no-repeat; transition:background-size .2s; }
-  nav a:hover{ background-size:100% 2px; }
-
-  .btn{ display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 22px; border-radius:var(--r); border:2px solid currentColor; font-weight:700; font-size:16px; text-decoration:none; transition:background .18s,color .18s,transform .12s; }
-  .btn:hover{ transform:translateY(-2px); } .btn:active{ transform:translateY(0); }
-  .btn.solid{ background:var(--accent); border-color:var(--accent); color:#fff; }
-  .btn.solid:hover{ background:var(--accent-dark); border-color:var(--accent-dark); }
-
-  /* hero: text on flat dark ground, real project images beside it */
-  .hero{ background:var(--ink); color:var(--paper); padding:56px 0 64px; }
-  .hero .wrap{ display:grid; grid-template-columns:.8fr 1.2fr; gap:48px; align-items:center; }
-  .hero .role{ font-size:21px; font-weight:700; margin:12px 0 16px; }
-  .hero p.lead{ color:#c9c5bc; max-width:30em; }
-  .actions{ display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:28px; }
-  .actions .text{ min-height:48px; display:inline-flex; align-items:center; font-weight:700; padding:0 6px; }
-  .mosaic{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-  .tile{ position:relative; display:block; overflow:hidden; border-radius:var(--r); aspect-ratio:16/9; background:#262521; }
-  .tile.big{ grid-column:1 / -1; }
-  .tile img{ width:100%; height:100%; object-fit:cover; transition:transform .35s; }
-  .tile:hover img{ transform:scale(1.03); }
-  .tile.multi{ display:grid; grid-template-columns:repeat(3,1fr); gap:2px; } .tile.multi img{ min-width:0; }
-  .tile span{ position:absolute; left:10px; bottom:10px; max-width:calc(100% - 20px); background:var(--paper); color:var(--ink); border-radius:4px; padding:4px 10px; font-size:14px; font-weight:700; line-height:1.35; }
-  @media (prefers-reduced-motion:no-preference){
-    .hero .wrap > *{ animation:enter .6s cubic-bezier(.2,.7,.2,1) both; }
-    .mosaic{ animation-delay:.1s; }
-    @keyframes enter{ from{ opacity:0; transform:translateY(16px); } }
-  }
-
-  section{ padding:80px 0; border-top:1px solid var(--rule); }
-  section.hero{ border:0; }
-
-  .job{ display:grid; grid-template-columns:200px 1fr; gap:32px; padding:32px 0; border-top:1px solid var(--rule); }
-  .job:first-of-type{ border-top:2px solid var(--ink); }
-  .when{ font-size:15px; color:var(--soft); }
-  .job h3{ margin-bottom:4px; }
-  .role{ font-weight:500; margin-bottom:10px; }
-  .job ul{ padding-left:18px; color:var(--soft); }
-  .job li{ margin-bottom:6px; }
-  .main .detail{ display:grid; grid-template-columns:1fr 440px; gap:32px; align-items:start; }
-  .project{ font-weight:700; margin-bottom:10px; }
-  .stack{ margin-top:10px; font-size:14px; color:var(--soft); }
-  .trailer{ display:block; text-decoration:none; font-size:14px; font-weight:700; }
-  .illus{ margin-top:22px; display:grid; grid-template-columns:1fr 1fr; gap:8px 10px; } .illus figcaption{ grid-column:1/-1; } .illus img{ width:100%; aspect-ratio:16/9; border-radius:var(--r); } .illus figcaption{ font-size:14px; color:var(--soft); }
-  .trailer figure{ overflow:hidden; border-radius:var(--r); aspect-ratio:16/9; margin-bottom:8px; background:var(--rule); }
-  .trailer img{ width:100%; height:100%; object-fit:cover; transition:transform .35s; } .trailer:hover img{ transform:scale(1.03); }
-  .job.short{ padding:22px 0; }
-  .job.short h3{ font-size:19px; }
-  .job.short p:not(.when){ color:var(--soft); }
-
-  .rows{ border-top:2px solid var(--ink); }
-  .row{ display:grid; grid-template-columns:200px 1fr; gap:32px; padding:15px 0; border-bottom:1px solid var(--rule); }
-  .row dt{ font-weight:700; }
-  .row dd{ color:var(--soft); }
-  .edu{ margin-top:24px; color:var(--soft); }
-  .edu b{ color:var(--ink); }
-
-  .plugins{ background:var(--ink); color:var(--paper); border:0; }
-  .plugins a:focus-visible{ outline-color:var(--kd); }
-  .split{ display:grid; grid-template-columns:1.25fr .75fr; gap:48px; align-items:start; }
-  .second{ margin-top:72px; padding-top:56px; border-top:1px solid #3a3833; }
-  .shot{ display:block; overflow:hidden; border-radius:var(--r); }
-  .shot img{ width:100%; aspect-ratio:16/9; object-fit:cover; transition:transform .35s; } .shot:hover img{ transform:scale(1.025); }
-  .pair{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
-  .pair img{ width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:var(--r); }
-  .soon{ display:inline-block; background:var(--kd); color:var(--ink); border-radius:4px; padding:3px 10px; font-size:14px; font-weight:700; margin-bottom:12px; }
-  .soon.live{ background:transparent; color:var(--kd); border:1px solid var(--kd); padding:2px 9px; }
-  .plugins h3{ font-size:clamp(24px,2.6vw,30px); margin-bottom:12px; }
-  .plugins p, .plugins li{ color:#c9c5bc; }
-  .plugins ul{ list-style:none; margin-top:20px; }
-  .plugins li{ padding:11px 0; border-top:1px solid #3a3833; font-size:16px; }
-  .plugins .btn.solid{ background:var(--kd); border-color:var(--kd); color:var(--ink); }
-  .plugins .btn.solid:hover{ background:#e89f00; border-color:#e89f00; }
-  .pgrid{ display:grid; grid-template-columns:repeat(3,1fr); gap:48px 32px; margin-top:8px; }
-  .pgrid .split{ display:block; margin:0; padding:0; border:0; }
-  .pgrid .split>div:first-child{ margin-bottom:20px; }
-  .pgrid .pair{ gap:8px; margin-top:8px; }
-  .pgrid li{ padding:9px 0; font-size:15px; }
-  .pgrid ul{ margin-top:14px; }
-  .pgrid .plinks{ margin-top:14px; }
-  .plinks{ display:flex; flex-wrap:wrap; align-items:center; gap:12px 22px; margin-top:20px; }
-  .plinks a:not(.btn){ font-weight:700; min-height:44px; display:inline-flex; align-items:center; }
-
-  .book{ display:grid; grid-template-columns:220px 1fr; gap:40px; align-items:center; }
-  .book img{ width:100%; border-radius:var(--r); box-shadow:0 12px 30px rgba(22,21,19,.18); }
-  .book h2{ margin-bottom:12px; }
-  .book p{ color:var(--soft); } .book p b{ color:var(--ink); }
-  .games{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
-  .game{ display:grid; grid-template-columns:130px 1fr; gap:14px; align-items:center; text-decoration:none; transition:transform .18s; }
-  .game:hover{ transform:translateY(-2px); }
-  .game img{ width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:var(--r); }
-  .game b{ display:block; line-height:1.3; }
-  .game span{ color:var(--soft); font-size:14px; }
-  .note{ margin-top:28px; color:var(--soft); font-size:15px; }
-
-  .contact{ background:var(--accent); color:#fff; border:0; }
-  .contact h2{ margin-bottom:10px; }
-  .mail{ display:inline-block; margin:16px 0 28px; font-size:clamp(26px,4.4vw,52px); font-weight:900; letter-spacing:-.02em; overflow-wrap:anywhere; }
-  .links{ display:flex; flex-wrap:wrap; gap:8px 28px; }
-  .links a{ min-height:44px; display:inline-flex; align-items:center; font-weight:700; }
-  .contact a:focus-visible{ outline-color:#fff; }
-  footer{ padding:28px 0; font-size:14px; color:var(--soft); }
-
-  @media (max-width:1020px){
-    .hero .wrap, .split{ grid-template-columns:1fr; }
-    .main .detail{ grid-template-columns:1fr; gap:18px; }
-    .trailer, .illus{ max-width:480px; }
-    .pgrid{ grid-template-columns:1fr; max-width:640px; }
-    .games{ grid-template-columns:1fr; }
-  }
-  @media (max-width:640px){
-    nav{ gap:12px; } nav a{ font-size:13.5px; } .brand span{ display:none; }
-    .actions .btn{ flex:1 1 100%; }
-    .job, .row{ grid-template-columns:1fr; gap:6px; }
-    .book{ grid-template-columns:1fr; gap:24px; } .book img{ width:180px; }
-    .tile span{ font-size:12px; left:6px; bottom:6px; padding:2px 7px; }
-    section{ padding:56px 0; }
-    .hero{ padding:40px 0 48px; }
-  }
-  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } *{ transition:none !important; } }
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="prog" aria-hidden="true"></div>
 
-<header>
-  <div class="wrap bar">
-    <a class="brand" href="#top"><img src="images/web/uc-mark.svg" alt="" width="34" height="29"><span>Uriel Cruz</span></a>
+<header class="top">
+  <div class="in">
+    <a class="plate xs" href="#top" aria-label="Uriel Cruz, top"><span class="k"><img src="images/web/uc-mark-ink.svg" alt="" width="30" height="26"></span><span class="t">Uriel Cruz</span></a>
     <nav aria-label="Main">
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
@@ -179,103 +37,115 @@
 
 <main id="main">
 <section class="hero" id="top">
-  <div class="wrap">
+  <div class="hero-video" aria-hidden="true">
+    <video muted loop playsinline autoplay preload="metadata" poster="media/hero-poster.jpg"><source src="media/hero.mp4" type="video/mp4"></video>
+  </div>
+  <div class="in">
     <div>
-      <h1>Uriel Cruz</h1>
+      <h1 class="display"><span class="ln">Uriel</span> <span class="ln">Cruz</span></h1>
       <p class="role">Technical Designer, Unreal Engine 5</p>
       <p class="lead">4+ years in Unreal gameplay. At GRIP Studios I worked on first-person characters and weapons, and on boss fights for Tomb Raider: Legacy of Atlantis. Open to new roles and contract work.</p>
-      <div class="actions">
-        <a class="btn solid" href="mailto:urielcruz@proton.me">Email me</a>
-        <a class="btn" href="files/URIEL_CRUZ_CV.pdf" download>Download CV</a>
-        <a class="text" href="https://www.linkedin.com/in/urielcruz/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <div class="cta">
+        <a class="btn" href="mailto:urielcruz@proton.me">Email me</a>
+        <a class="btn ghost" href="files/URIEL_CRUZ_CV.pdf" download>Download CV</a>
+        <a class="tlink" href="https://www.linkedin.com/in/urielcruz/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
-    </div>
-    <div class="mosaic">
-      <a class="tile big" href="#grip"><img src="https://img.youtube.com/vi/n6JxVxSHjqE/maxres1.jpg" alt="Tomb Raider: Legacy of Atlantis"><span>Tomb Raider: Legacy of Atlantis, at GRIP</span></a>
-      <a class="tile" href="#grip"><img src="images/web/fps.webp" alt="Concept image of a first-person shooter"><span>Unannounced FPS</span></a>
-      <a class="tile multi" href="#plugins"><img src="images/web/loco-09_Climb.jpg" alt="KD: Locomotion and Parkour" style="object-position:72% 50%"><img src="images/web/sense-17_DebugDrawing.jpg" alt="KD: Traversal Sense" style="object-position:62% 50%"><img src="images/web/lens-vhs.jpg" alt="KD: Camera Lens" style="object-position:50% 50%"><span>My Unreal plugins</span></a>
     </div>
   </div>
 </section>
 
-<section id="experience">
-  <div class="wrap">
-    <h2>Where I've worked</h2>
+<section class="ch" id="experience">
+  <div class="in">
+    <span class="num">01 / Experience</span>
+    <h2 class="rv">Where I've <span class="soft">worked</span></h2>
 
-    <article class="job main" id="grip">
-      <p class="when">April 2025 to October 2026<br>Prague, Czechia</p>
+    <article class="job rv" id="grip">
+      <p class="when">April 2025 to<br>October 2026<br>Prague, Czechia</p>
       <div class="detail">
         <div>
           <h3><a href="https://grip-studios.com" target="_blank" rel="noopener noreferrer">GRIP Studios</a></h3>
-          <p class="role">Technical Designer</p>
+          <p class="jr">Technical Designer</p>
           <p class="project">Tomb Raider: Legacy of Atlantis and several unannounced FPS projects</p>
-          <ul>
+          <ul class="list">
             <li>Developed first-person character and weapon systems for several unannounced FPS projects, co-op and single player.</li>
             <li>Designed and scripted multi-phase boss fights and AI for Tomb Raider: Legacy of Atlantis.</li>
             <li>Led technical design for 3C systems and player mechanics on unannounced titles.</li>
             <li>Prototyped combat and movement systems.</li>
             <li>Wrote technical design documents that were reused across the studio.</li>
           </ul>
-          <p class="stack">UE5, C++, Blueprints, GAS, Perforce</p>
+          <p class="stack"><span class="chip">UE5</span><span class="chip">C++</span><span class="chip">Blueprints</span><span class="chip">GAS</span><span class="chip">Perforce</span></p>
         </div>
-        <div>
-          <a class="trailer" href="https://www.youtube.com/watch?v=n6JxVxSHjqE" target="_blank" rel="noopener noreferrer"><figure><img src="https://img.youtube.com/vi/n6JxVxSHjqE/maxresdefault.jpg" alt="" loading="lazy"></figure>Watch the Tomb Raider trailer</a>
-          <figure class="illus"><img src="images/web/fps.webp" alt="First-person shooter view with a co-op teammate in a test range" loading="lazy"><img src="images/web/fps-fantasy.webp" alt="First-person fantasy view with a staff and a co-op mage casting at enemies" loading="lazy"><figcaption>Unannounced FPS projects. Concept images.</figcaption></figure>
+        <div class="media">
+          <a class="vid" href="https://www.youtube.com/watch?v=n6JxVxSHjqE" data-yt="n6JxVxSHjqE" aria-label="Play the Tomb Raider: Legacy of Atlantis trailer" target="_blank" rel="noopener noreferrer"><img src="https://img.youtube.com/vi/n6JxVxSHjqE/maxresdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></a>
+          <p class="cap2">Tomb Raider: Legacy of Atlantis, announcement trailer</p>
+          <div class="pair"><img src="images/web/fps.webp" alt="First-person shooter view with a co-op teammate in a test range" loading="lazy"><img src="images/web/fps-fantasy.webp" alt="First-person fantasy view with a staff and a co-op mage casting at enemies" loading="lazy"></div>
+          <p class="cap2">Unannounced FPS projects. Concept images.</p>
         </div>
       </div>
     </article>
 
-    <article class="job main" id="daloar">
-      <p class="when">December 2023 to December 2024<br>Valladolid, Spain</p>
+    <article class="job rv" id="daloar">
+      <p class="when">December 2023 to<br>December 2024<br>Valladolid, Spain</p>
       <div class="detail">
         <div>
           <h3><a href="https://daloar.com" target="_blank" rel="noopener noreferrer">DALOAR Studios</a></h3>
-          <p class="role">Technical Designer</p>
+          <p class="jr">Technical Designer</p>
           <p class="project">Unannounced AAA title</p>
-          <ul>
+          <ul class="list">
             <li>Built a Motion Matching system and context-aware parkour: climb, mantle and vault.</li>
             <li>Implemented network-replicated abilities with the Gameplay Ability System.</li>
             <li>Also helped with QA on <a href="https://www.youtube.com/watch?v=cvD76zgljNY" target="_blank" rel="noopener noreferrer">The Occultist</a>.</li>
           </ul>
-          <p class="stack">UE5, C++, GAS, Motion Matching</p>
+          <p class="stack"><span class="chip">UE5</span><span class="chip">C++</span><span class="chip">GAS</span><span class="chip">Motion Matching</span></p>
         </div>
-        <a class="trailer" href="https://www.youtube.com/watch?v=cvD76zgljNY" target="_blank" rel="noopener noreferrer"><figure><img src="https://img.youtube.com/vi/cvD76zgljNY/maxresdefault.jpg" alt="" loading="lazy"></figure>Watch The Occultist trailer</a>
+        <div class="media">
+          <a class="vid" href="https://www.youtube.com/watch?v=cvD76zgljNY" data-yt="cvD76zgljNY" aria-label="Play The Occultist trailer" target="_blank" rel="noopener noreferrer"><img src="https://img.youtube.com/vi/cvD76zgljNY/maxresdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></a>
+          <p class="cap2">The Occultist, announcement trailer</p>
+        </div>
       </div>
     </article>
 
-    <article class="job main" id="orengi">
-      <p class="when">November 2022 to June 2023<br>Remote, Spain</p>
+    <article class="job rv" id="orengi">
+      <p class="when">November 2022 to<br>June 2023<br>Remote, Spain</p>
       <div class="detail">
         <div>
           <h3><a href="https://gamespain.es/listing/orenji-games-2/" target="_blank" rel="noopener noreferrer">Orengi Games</a></h3>
-          <p class="role">Technical Designer</p>
+          <p class="jr">Technical Designer</p>
           <p class="project">Tears of Elara</p>
-          <ul>
+          <ul class="list">
             <li>Built interaction systems, state-based AI, level scripting and editor utilities for designers.</li>
             <li>Implemented core combat, progression systems and UI integration.</li>
           </ul>
-          <p class="stack">UE5, Blueprints, C++</p>
+          <p class="stack"><span class="chip">UE5</span><span class="chip">Blueprints</span><span class="chip">C++</span></p>
         </div>
-        <a class="trailer" href="https://www.youtube.com/watch?v=A-7O4F_XoZs" target="_blank" rel="noopener noreferrer"><figure><img src="https://img.youtube.com/vi/A-7O4F_XoZs/maxresdefault.jpg" alt="" loading="lazy"></figure>Watch the Tears of Elara trailer</a>
+        <div class="media">
+          <a class="vid" href="https://www.youtube.com/watch?v=A-7O4F_XoZs" data-yt="A-7O4F_XoZs" aria-label="Play the Tears of Elara trailer" target="_blank" rel="noopener noreferrer"><img src="https://img.youtube.com/vi/A-7O4F_XoZs/maxresdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></a>
+          <p class="cap2">Tears of Elara, trailer</p>
+        </div>
       </div>
     </article>
-    <article class="job main" id="hechiceria">
-      <p class="when">January 2022 to March 2023</p>
+
+    <article class="job rv" id="hechiceria">
+      <p class="when">January 2022 to<br>March 2023</p>
       <div class="detail">
         <div>
-          <h3><a href="https://hechicer-ia.com" target="_blank" rel="noopener noreferrer">HechicerIA</a></h3>
-          <p class="role">Unreal Engine Developer</p>
+          <h3 style="text-transform:none"><a href="https://hechicer-ia.com" target="_blank" rel="noopener noreferrer">HechicerIA</a></h3>
+          <p class="jr">Unreal Engine Developer</p>
           <p class="project">Current Anima</p>
-          <ul>
+          <ul class="list">
             <li>Led the migration from Unity to UE5, setting up pipelines, coding standards and Perforce workflows.</li>
             <li>Trained and mentored the team on Blueprint and C++ practices and plugin integration.</li>
           </ul>
-          <p class="stack">UE5, Unity, C++, Blueprints</p>
+          <p class="stack"><span class="chip">UE5</span><span class="chip">Unity</span><span class="chip">C++</span><span class="chip">Blueprints</span></p>
         </div>
-        <a class="trailer" href="https://www.youtube.com/watch?v=kGrSYJymiM4" target="_blank" rel="noopener noreferrer"><figure><img src="https://img.youtube.com/vi/kGrSYJymiM4/maxresdefault.jpg" alt="" loading="lazy"></figure>Watch the Current Anima trailer</a>
+        <div class="media">
+          <a class="vid" href="https://www.youtube.com/watch?v=kGrSYJymiM4" data-yt="kGrSYJymiM4" aria-label="Play the Current Anima trailer" target="_blank" rel="noopener noreferrer"><img src="https://img.youtube.com/vi/kGrSYJymiM4/maxresdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></a>
+          <p class="cap2">Current Anima, trailer</p>
+        </div>
       </div>
     </article>
-    <article class="job short">
+
+    <article class="job short rv">
       <p class="when">2019 to 2020</p>
       <div>
         <h3>Before games</h3>
@@ -285,128 +155,165 @@
   </div>
 </section>
 
-<section id="skills">
-  <div class="wrap">
-    <h2>What I work with</h2>
-    <dl class="rows">
-      <div class="row"><dt>Engines and code</dt><dd>Unreal Engine 4 and 5, Unity, C++, C#, Blueprints, Python</dd></div>
-      <div class="row"><dt>Key technologies</dt><dd>Gameplay Ability System, Motion Matching, AI Behavior Trees, physics, replication</dd></div>
-      <div class="row"><dt>Design</dt><dd>FPS character and weapons, combat and boss design, 3Cs, level design, feature ownership, team mentoring</dd></div>
-      <div class="row"><dt>Tools</dt><dd>Perforce, Git, Jira, RenderDoc, profilers</dd></div>
-    </dl>
-    <p class="edu"><b>Tokio School:</b> Video Game Programming with Unreal (Master) and Video Game Design, 2020 to 2022.<br><b>Languages:</b> Spanish, English, Catalan and some French.</p>
+<section class="ch alt" id="skills">
+  <div class="in">
+    <span class="num">02 / Skills</span>
+    <h2 class="rv">What I <span class="soft">work with</span></h2>
+    <div class="cols">
+      <dl class="rows rv">
+        <div><dt>Engines and code</dt><dd>Unreal Engine 4 and 5, Unity, C++, C#, Blueprints, Python</dd></div>
+        <div><dt>Key technologies</dt><dd>Gameplay Ability System, Motion Matching, AI Behavior Trees, physics, replication</dd></div>
+        <div><dt>Design</dt><dd>FPS character and weapons, combat and boss design, 3Cs, level design, feature ownership, team mentoring</dd></div>
+        <div><dt>Tools</dt><dd>Perforce, Git, Jira, RenderDoc, profilers</dd></div>
+      </dl>
+      <div class="edu rv">
+        <h3>Education and languages</h3>
+        <p><b>Tokio School:</b> Video Game Programming with Unreal (Master) and Video Game Design, 2020 to 2022.</p>
+        <p><b>Languages:</b> Spanish, English, Catalan and some French.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="plugins" id="plugins">
-  <div class="wrap">
-    <h2>Unreal plugins I make</h2>
+<section class="ch kd" id="plugins">
+  <div class="in">
+    <span class="num">03 / Plugins</span>
+    <h2 class="rv">Unreal plugins <span class="soft">I make</span></h2>
+    <div class="kdhead rv">
+      <a class="plate" href="https://kineticdynamics.dev/" target="_blank" rel="noopener noreferrer" aria-label="Kinetic Dynamics"><span class="k"><img alt="KD" src="images/web/kd-mark-lens.svg"></span><span class="t"><span>Kinetic</span><span>Dynamics</span></span></a>
+      <p>My Unreal Engine tools are released as <b>Kinetic Dynamics</b>. Videos, manuals and every detail are at <a href="https://kineticdynamics.dev/" target="_blank" rel="noopener noreferrer">kineticdynamics.dev</a>.</p>
+      <a class="btn ghost" href="https://kineticdynamics.dev/" target="_blank" rel="noopener noreferrer">Visit the site</a>
+    </div>
 
     <div class="pgrid">
-
-    <div class="split">
-      <div>
-        <a class="shot" href="https://github.com/urielcruzmar/kd-locomotion" target="_blank" rel="noopener noreferrer"><img src="images/web/loco-09_Climb.jpg" alt="A mannequin climbing a tall block" loading="lazy"></a>
-        <div class="pair">
-          <img src="images/web/loco-06_Vault.jpg" alt="Vaulting an obstacle" loading="lazy">
-          <img src="images/web/loco-14_WallRun.jpg" alt="Running along a wall" loading="lazy">
+      <article class="pcard rv" data-viewer data-fx="slide">
+        <div class="stage">
+          <img data-main src="images/web/loco-06_Vault.jpg" alt="Vault" width="1200" height="675">
+          <div class="cap"><span class="plate xs"><span class="k"><img alt="KD" src="images/web/kd-mark-loco.svg"></span><span class="t" data-cap>Vault</span></span></div>
+          <button type="button" class="watch" data-yt="YlcHPjOKGww" aria-label="Play the Locomotion and Parkour video">Watch</button>
         </div>
-      </div>
-      <div>
-        <span class="soon live">On Fab</span>
-        <h3>KD: Locomotion &amp; Parkour</h3>
-        <p>A character that walks, runs and jumps, then vaults, climbs, hangs, slides and runs along walls.</p>
-        <ul>
-          <li>Thirteen parkour moves, fitted to each obstacle</li>
-          <li>Its own motion matching, with 229 locomotion clips</li>
-          <li>UE 5.8 and 5.9, Windows</li>
-        </ul>
-        <p class="plinks"><a class="btn solid" href="https://www.fab.com/listings/5db67149-9697-4cda-b7c0-6abcc15d54d6" target="_blank" rel="noopener noreferrer">Get it on Fab</a><a href="https://urielcruzmar.github.io/kd-locomotion/" target="_blank" rel="noopener noreferrer">Manual</a><a href="https://github.com/urielcruzmar/kd-locomotion" target="_blank" rel="noopener noreferrer">GitHub</a></p>
-      </div>
-    </div>
-
-    <div class="split second">
-      <div>
-        <a class="shot" href="https://github.com/urielcruzmar/kd-traversal-sense" target="_blank" rel="noopener noreferrer"><img src="images/web/sense-17_DebugDrawing.jpg" alt="The plugin's debug drawing measuring a ledge" loading="lazy"></a>
-        <div class="pair">
-          <img src="images/web/sense-06_Face.jpg" alt="Sensing the face of a wall" loading="lazy">
-          <img src="images/web/sense-11_GapUp.jpg" alt="Sensing a gap" loading="lazy">
+        <div class="thumbs">
+          <button type="button" aria-pressed="true" data-img="images/web/loco-06_Vault.jpg" data-name="Vault"><img src="images/web/loco-06_Vault.jpg" alt="Vault" loading="lazy"></button>
+          <button type="button" aria-pressed="false" data-img="images/web/loco-09_Climb.jpg" data-name="Climb up"><img src="images/web/loco-09_Climb.jpg" alt="Climb up" loading="lazy"></button>
+          <button type="button" aria-pressed="false" data-img="images/web/loco-10_LedgeHang.jpg" data-name="Ledge hang"><img src="images/web/loco-10_LedgeHang.jpg" alt="Ledge hang" loading="lazy"></button>
+          <button type="button" aria-pressed="false" data-img="images/web/loco-14_WallRun.jpg" data-name="Wall run"><img src="images/web/loco-14_WallRun.jpg" alt="Wall run" loading="lazy"></button>
         </div>
-      </div>
-      <div>
-        <span class="soon live">On Fab</span>
-        <h3>KD: Traversal Sense</h3>
-        <p>The sensing layer on its own: one call returns ledges, overhangs, walls, drops and gaps.</p>
-        <ul>
-          <li>No movement logic, animation code or dependencies</li>
-          <li>Output ready for Motion Warping</li>
-          <li>Version 2.1, UE 5.7 and 5.8, Windows</li>
-        </ul>
-        <p class="plinks"><a class="btn solid" href="https://www.fab.com/listings/bdd629ed-c035-4c87-bef2-46e13150bf66" target="_blank" rel="noopener noreferrer">Get it on Fab</a><a href="https://urielcruzmar.github.io/kd-traversal-sense/" target="_blank" rel="noopener noreferrer">Manual</a><a href="https://github.com/urielcruzmar/kd-traversal-sense" target="_blank" rel="noopener noreferrer">GitHub</a></p>
-      </div>
-    </div>
-
-    <div class="split second">
-      <div>
-        <a class="shot" href="https://github.com/urielcruzmar/kd-camera-lens" target="_blank" rel="noopener noreferrer"><img src="images/web/lens-vhs.jpg" alt="A test scene with a VHS look: tracking noise, play icon and a 1998 timestamp" loading="lazy"></a>
-        <div class="pair">
-          <img src="images/web/lens-security.jpg" alt="The same scene as a green, grainy security camera" loading="lazy">
-          <img src="images/web/lens-found.jpg" alt="The same scene as found footage, with REC and a timecode" loading="lazy">
+        <div class="pbody">
+          <span class="state">On Fab</span>
+          <h3>Locomotion &amp; Parkour</h3>
+          <p>A character that walks, runs and jumps, then vaults, climbs, hangs, slides and runs along walls.</p>
+          <ul class="list">
+            <li>Thirteen parkour moves, fitted to each obstacle</li>
+            <li>Its own motion matching, with 229 locomotion clips</li>
+            <li>UE 5.8 and 5.9, Windows</li>
+          </ul>
+          <div class="acts"><a class="btn" href="https://www.fab.com/listings/5db67149-9697-4cda-b7c0-6abcc15d54d6" target="_blank" rel="noopener noreferrer">Get it on Fab</a><a class="btn ghost sm" href="https://urielcruzmar.github.io/kd-locomotion/" target="_blank" rel="noopener noreferrer">Manual</a><a class="btn ghost sm" href="https://github.com/urielcruzmar/kd-locomotion" target="_blank" rel="noopener noreferrer">GitHub</a></div>
         </div>
-      </div>
-      <div>
-        <span class="soon">Coming to Fab</span>
-        <h3>KD: Camera Lens</h3>
-        <p>Makes the picture look as if a real camera took it: bodycam, found footage, VHS, CCTV, analog film.</p>
-        <ul>
-          <li>Each flaw is an effect, stacked in a preset</li>
-          <li>Fifteen ready presets, blended by a volume or from Blueprint and C++</li>
-          <li>Version 1.0, UE 5.7 to 5.9, Windows</li>
-        </ul>
-        <p class="plinks"><a class="btn solid" href="https://urielcruzmar.github.io/kd-camera-lens/" target="_blank" rel="noopener noreferrer">Read the manual</a><a href="https://github.com/urielcruzmar/kd-camera-lens" target="_blank" rel="noopener noreferrer">GitHub</a></p>
-      </div>
-    </div>
+      </article>
+
+      <article class="pcard rv" data-viewer data-fx="scan">
+        <div class="stage">
+          <img data-main src="images/web/sense-17_DebugDrawing.jpg" alt="Debug drawing" width="1200" height="675">
+          <div class="cap"><span class="plate xs"><span class="k"><img alt="KD" src="images/web/kd-mark-sense.svg"></span><span class="t" data-cap>Debug drawing</span></span></div>
+          <button type="button" class="watch" data-yt="Dr00Fvf__Co" aria-label="Play the Traversal Sense video">Watch</button>
+        </div>
+        <div class="thumbs">
+          <button type="button" aria-pressed="true" data-img="images/web/sense-17_DebugDrawing.jpg" data-name="Debug drawing"><img src="images/web/sense-17_DebugDrawing.jpg" alt="Debug drawing" loading="lazy"></button>
+          <button type="button" aria-pressed="false" data-img="images/web/sense-01_Ledge.jpg" data-name="Ledge in front"><img src="images/web/sense-01_Ledge.jpg" alt="Ledge in front" loading="lazy"></button>
+          <button type="button" aria-pressed="false" data-img="images/web/sense-06_Face.jpg" data-name="Face of a wall"><img src="images/web/sense-06_Face.jpg" alt="Face of a wall" loading="lazy"></button>
+          <button type="button" aria-pressed="false" data-img="images/web/sense-11_GapUp.jpg" data-name="Gap to jump"><img src="images/web/sense-11_GapUp.jpg" alt="Gap to jump" loading="lazy"></button>
+        </div>
+        <div class="pbody">
+          <span class="state">On Fab</span>
+          <h3>Traversal Sense</h3>
+          <p>The sensing layer on its own: one call returns ledges, overhangs, walls, drops and gaps.</p>
+          <ul class="list">
+            <li>No movement logic, animation code or dependencies</li>
+            <li>Output ready for Motion Warping</li>
+            <li>Version 2.1, UE 5.7 and 5.8, Windows</li>
+          </ul>
+          <div class="acts"><a class="btn" href="https://www.fab.com/listings/bdd629ed-c035-4c87-bef2-46e13150bf66" target="_blank" rel="noopener noreferrer">Get it on Fab</a><a class="btn ghost sm" href="https://urielcruzmar.github.io/kd-traversal-sense/" target="_blank" rel="noopener noreferrer">Manual</a><a class="btn ghost sm" href="https://github.com/urielcruzmar/kd-traversal-sense" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        </div>
+      </article>
+
+      <article class="pcard rv" data-viewer data-fx="glitch">
+        <div class="stage">
+          <img data-main src="images/web/lens-vhs.jpg" alt="VHS" width="1200" height="675">
+          <div class="cap"><span class="plate xs"><span class="k"><img alt="KD" src="images/web/kd-mark-lens.svg"></span><span class="t" data-cap>VHS</span></span></div>
+          <button type="button" class="watch" data-yt="bbOy5ItURew" aria-label="Play the Camera Lens video">Watch</button>
+        </div>
+        <div class="thumbs">
+          <button type="button" aria-pressed="true" data-img="images/web/lens-vhs.jpg" data-name="VHS"><img src="images/web/lens-vhs.jpg" alt="VHS" loading="lazy"></button>
+          <button type="button" aria-pressed="false" data-img="images/web/lens-security.jpg" data-name="Security camera"><img src="images/web/lens-security.jpg" alt="Security camera" loading="lazy"></button>
+          <button type="button" aria-pressed="false" data-img="images/web/lens-found.jpg" data-name="Found footage"><img src="images/web/lens-found.jpg" alt="Found footage" loading="lazy"></button>
+          <button type="button" aria-pressed="false" data-img="images/web/lens-Bodycam.jpg" data-name="Bodycam"><img src="images/web/lens-Bodycam.jpg" alt="Bodycam" loading="lazy"></button>
+        </div>
+        <div class="pbody">
+          <span class="state soon">Coming to Fab</span>
+          <h3>Camera Lens</h3>
+          <p>Makes the picture look as if a real camera took it: bodycam, found footage, VHS, CCTV, analog film.</p>
+          <ul class="list">
+            <li>Each flaw is an effect, stacked in a preset</li>
+            <li>Fifteen ready presets, blended by a volume or from Blueprint and C++</li>
+            <li>Version 1.0, UE 5.7 to 5.9, Windows</li>
+          </ul>
+          <div class="acts"><a class="btn" href="https://urielcruzmar.github.io/kd-camera-lens/" target="_blank" rel="noopener noreferrer">Read the manual</a><a class="btn ghost sm" href="https://github.com/urielcruzmar/kd-camera-lens" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
-<section id="book">
-  <div class="wrap book">
-    <a href="https://www.amazon.es/dp/1837639760" target="_blank" rel="noopener noreferrer"><img src="images/portfolio/AVUE5Review.jpg" alt="Cover of Architectural Visualization in Unreal Engine 5" loading="lazy"></a>
-    <div>
-      <h2>Technical reviewer of a published book</h2>
-      <p><b>Architectural Visualization in Unreal Engine 5</b>, by Ludovico Palmeri, published by Packt.</p>
-      <p class="plinks"><a class="btn" href="https://www.amazon.es/dp/1837639760" target="_blank" rel="noopener noreferrer">See the book</a></p>
+<section class="ch" id="book">
+  <div class="in">
+    <span class="num">04 / Publication</span>
+    <div class="book" style="margin-top:28px">
+      <a href="https://www.amazon.es/dp/1837639760" target="_blank" rel="noopener noreferrer"><img class="rv" src="images/portfolio/AVUE5Review.jpg" alt="Cover of Architectural Visualization in Unreal Engine 5" loading="lazy"></a>
+      <div class="rv">
+        <h2>Technical reviewer of a published book</h2>
+        <p><b>Architectural Visualization in Unreal Engine 5</b>, by Ludovico Palmeri, published by Packt.</p>
+        <p style="margin-top:24px"><a class="btn" href="https://www.amazon.es/dp/1837639760" target="_blank" rel="noopener noreferrer">See the book</a></p>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="games">
-  <div class="wrap">
-    <h2>Small games you can play</h2>
+<section class="ch alt" id="games">
+  <div class="in">
+    <span class="num">05 / Games</span>
+    <h2 class="rv">Small games <span class="soft">you can play</span></h2>
+    <p class="lead2 rv">Early projects from 2023, made before the work above. Free to play on itch.io.</p>
     <div class="games">
-      <a class="game" href="https://urielcruzmar.itch.io/crypt-raider" target="_blank" rel="noopener noreferrer"><img src="images/web/CryptRaider.webp" alt="" loading="lazy"><div><b>Crypt Raider</b><span>Puzzles in a crypt</span></div></a>
-      <a class="game" href="https://urielcruzmar.itch.io/obstacleassault" target="_blank" rel="noopener noreferrer"><img src="images/web/ObstacleAssault.webp" alt="" loading="lazy"><div><b>Obstacle Assault</b><span>Pirate platformer</span></div></a>
-      <a class="game" href="https://urielcruzmar.itch.io/marsmarine" target="_blank" rel="noopener noreferrer"><img src="images/web/MarsMarine.webp" alt="" loading="lazy"><div><b>Mars Marine</b><span>Wave defence on Mars</span></div></a>
+      <a class="game rv" href="https://urielcruzmar.itch.io/crypt-raider" target="_blank" rel="noopener noreferrer"><img src="images/web/CryptRaider.webp" alt="" loading="lazy"><div><b>Crypt Raider</b><span>Puzzles in a crypt · 2023</span></div></a>
+      <a class="game rv" href="https://urielcruzmar.itch.io/obstacleassault" target="_blank" rel="noopener noreferrer"><img src="images/web/ObstacleAssault.webp" alt="" loading="lazy"><div><b>Obstacle Assault</b><span>Pirate platformer · 2023</span></div></a>
+      <a class="game rv" href="https://urielcruzmar.itch.io/marsmarine" target="_blank" rel="noopener noreferrer"><img src="images/web/MarsMarine.webp" alt="" loading="lazy"><div><b>Mars Marine</b><span>Wave defence on Mars · 2023</span></div></a>
     </div>
   </div>
 </section>
 
-<section class="contact" id="contact">
-  <div class="wrap">
-    <h2>Hiring, or building something?</h2>
+<section class="ch inv" id="contact">
+  <div class="in">
+    <span class="num">06 / Contact</span>
+    <h2 class="rv">Hiring, or building something?</h2>
     <p>I'm open to new roles, contract work and collaborations.</p>
     <a class="mail" href="mailto:urielcruz@proton.me">urielcruz@proton.me</a>
     <div class="links">
-      <a href="https://www.linkedin.com/in/urielcruz/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a href="https://github.com/urielcruzmar" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://urielcruzmar.itch.io/" target="_blank" rel="noopener noreferrer">itch.io</a>
-      <a href="https://www.fab.com/sellers/YosY" target="_blank" rel="noopener noreferrer">Fab</a>
+      <a class="btn" href="https://www.linkedin.com/in/urielcruz/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/urielcruzmar" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="btn ghost" href="https://urielcruzmar.itch.io/" target="_blank" rel="noopener noreferrer">itch.io</a>
+      <a class="btn ghost" href="https://www.fab.com/sellers/YosY" target="_blank" rel="noopener noreferrer">Fab</a>
+      <a class="btn ghost" href="https://kineticdynamics.dev/" target="_blank" rel="noopener noreferrer">Kinetic Dynamics</a>
     </div>
   </div>
 </section>
 </main>
 
-<footer><div class="wrap">© 2026 Uriel Cruz</div></footer>
+<footer>
+  <div class="in">
+    <a class="plate xs" href="#top" aria-label="Back to the top"><span class="k"><img src="images/web/uc-mark-ink.svg" alt="" width="30" height="26"></span><span class="t">Uriel Cruz</span></a>
+    <small>© 2026 Uriel Cruz. Unreal Engine is a trademark of Epic Games, Inc.</small>
+  </div>
+</footer>
+<script src="site.js" defer></script>
 </body>
 </html>
