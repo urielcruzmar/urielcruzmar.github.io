@@ -148,7 +148,7 @@ h3{margin:0 0 8px;font:700 26px/1.1 var(--head);letter-spacing:.02em;text-transf
 .book p{color:var(--mut)}.book p b{color:var(--text)}
 
 /* games */
-.games{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.games{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 .game{position:relative;display:block;overflow:hidden;border:1px solid var(--hair);aspect-ratio:16/10;text-decoration:none;background:var(--s1)}
 .game>img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
 .game:hover>img{transform:scale(1.06)}
